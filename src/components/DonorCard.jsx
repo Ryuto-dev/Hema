@@ -6,6 +6,13 @@ function getInitials(name) {
 }
 
 export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
+  const handleCardKeyDown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onViewDetails(donor);
+    }
+  };
+
   return (
     <article
       className={`donor-card${!donor.available ? " unavailable" : ""}`}
@@ -14,7 +21,7 @@ export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
       role="button"
       tabIndex={0}
       aria-label={`View profile of ${donor.name}`}
-      onKeyDown={(e) => e.key === "Enter" && onViewDetails(donor)}
+      onKeyDown={handleCardKeyDown}
     >
       <div className="donor-card-top">
         <div className="donor-avatar">{getInitials(donor.name)}</div>
@@ -32,7 +39,11 @@ export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
         {donor.city}
       </div>
 
-      <div className="donor-card-footer" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="donor-card-footer"
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
+      >
         {donor.requested ? (
           <div className="btn-requested">
             <CheckCircle2 size={14} />
