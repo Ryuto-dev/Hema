@@ -29,6 +29,21 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  /* Close mobile menu on Escape and lock background scroll while it is open */
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKeyDown = (e) => { if (e.key === "Escape") setMobileOpen(false); };
+    const previousOverflow = document.body.style.overflow;
+    document.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
   return (
     <>
       <header className={`navbar${scrolled ? " navbar-scrolled" : ""}`}>
@@ -80,6 +95,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
                 onClick={() => setMobileOpen((o) => !o)}
                 aria-label="Toggle menu"
                 aria-expanded={mobileOpen}
+                aria-controls="mobile-nav-drawer"
               >
                 {mobileOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
@@ -91,7 +107,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
 
       {/* ── Mobile drawer ── */}
       {mobileOpen && (
-        <div className="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+        <div id="mobile-nav-drawer" className="mobile-drawer" role="navigation" aria-label="Mobile navigation">
           {NAV_LINKS.map(({ to, label, end }) => (
             <NavLink
               key={to}
