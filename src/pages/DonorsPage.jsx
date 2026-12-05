@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
 import { useDonors } from "../context/useDonors";
+import { useDebounce } from "../hooks/useDebounce";
 import DonorCard from "../components/DonorCard";
 import SkeletonCard from "../components/SkeletonCard";
 import DonorModal from "../components/DonorModal";
@@ -24,6 +25,9 @@ export default function DonorsPage() {
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
+  const debouncedCity = useDebounce(searchCity, 150);
+  // Clearing the search bypasses the debounce so results reset immediately.
+  const cityQuery = searchCity === "" ? "" : debouncedCity;
 
   useEffect(() => {
     modalOpenRef.current = selectedDonor !== null;
@@ -39,7 +43,7 @@ export default function DonorsPage() {
 
   const filtered = donors
     .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
-    .filter((d) => d.city.toLowerCase().includes(searchCity.toLowerCase()))
+    .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
     .filter((d) => !showAvailOnly || d.available)
     .sort((a, b) => b.available - a.available);
 
@@ -141,7 +145,7 @@ export default function DonorsPage() {
             <p className="results-text">
               Showing <strong>{filtered.length}</strong> of {donors.length} donors
               {selectedGroup !== "All" && <> · Blood type <strong>{selectedGroup}</strong></>}
-              {searchCity && <> · City contains <strong>"{searchCity}"</strong></>}
+              {cityQuery && <> · City contains <strong>"{cityQuery}"</strong></>}
               {showAvailOnly && <> · <strong>Available only</strong></>}
             </p>
             {(selectedGroup !== "All" || searchCity || showAvailOnly) && (
