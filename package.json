@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:unit": "node --test src/utils/toast.test.mjs src/utils/donors-filter.test.mjs src/utils/topCities.test.mjs tests/compatibility-rules.test.mjs tests/donors-sort-selector.test.mjs tests/statsbar-count-up.test.mjs tests/search-shortcut-helpers.test.mjs tests/donors-search-shortcut.test.mjs tests/app-route-lazy.test.mjs tests/saved-donors.test.mjs tests/seo-files.test.mjs"
+    "test:unit": "node --test src/utils/toast.test.mjs src/utils/donors-filter.test.mjs src/utils/topCities.test.mjs tests/compatibility-rules.test.mjs tests/donors-sort-selector.test.mjs tests/statsbar-count-up.test.mjs tests/search-shortcut-helpers.test.mjs tests/donors-search-shortcut.test.mjs tests/app-route-lazy.test.mjs tests/saved-donors.test.mjs tests/seo-files.test.mjs tests/donor-context.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.76.0",
