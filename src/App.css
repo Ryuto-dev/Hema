@@ -930,6 +930,7 @@
 .empty-icon  { font-size: 52px; margin-bottom: 20px; display: block; }
 .empty-state h3 { font-size: 20px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 10px; }
 .empty-state p  { font-size: 14px; color: var(--color-text-secondary); max-width: 300px; margin: 0 auto 24px; }
+.empty-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 /* ─────────────────────────────────────
    DONOR MODAL

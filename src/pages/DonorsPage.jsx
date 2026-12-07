@@ -168,7 +168,33 @@ export default function DonorsPage() {
                 <span className="empty-icon">🔍</span>
                 <h3>No donors found</h3>
                 <p>Try a different blood type or city to find donors near you.</p>
-                <button className="btn btn-ghost" onClick={clearFilters}>Clear all filters</button>
+                <div className="empty-state-actions">
+                  {searchCity && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => setSearchCity("")}
+                    >
+                      Search All Cities
+                    </button>
+                  )}
+                  {selectedGroup !== "All" && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => setSelectedGroup("All")}
+                    >
+                      All Blood Types
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={clearFilters}
+                  >
+                    Clear all filters
+                  </button>
+                </div>
               </div>
             ) : (
               filtered.map((donor, i) => (
