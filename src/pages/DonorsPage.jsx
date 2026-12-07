@@ -1,7 +1,8 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
 import { useDonors } from "../context/useDonors";
 import { useDebounce } from "../hooks/useDebounce";
+import { getTopCities } from "../utils/topCities";
 import DonorCard from "../components/DonorCard";
 import SkeletonCard from "../components/SkeletonCard";
 import DonorModal from "../components/DonorModal";
@@ -28,6 +29,8 @@ export default function DonorsPage() {
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
   const debouncedCity = useDebounce(searchCity, 150);
+  // Top 5 cities by donor count, offered as one-tap filter chips.
+  const topCities = useMemo(() => getTopCities(donors, 5), [donors]);
   // Clearing the search bypasses the debounce so results reset immediately.
   const cityQuery = searchCity === "" ? "" : debouncedCity;
 
@@ -139,6 +142,27 @@ export default function DonorsPage() {
               </button>
             </div>
           </div>
+
+          {/* Quick city chips */}
+          {topCities.length > 0 && (
+            <div className="city-chips" role="group" aria-label="Quick city filters">
+              <span className="pills-label">City:</span>
+              {topCities.map((city) => {
+                const active = searchCity.toLowerCase() === city.toLowerCase();
+                return (
+                  <button
+                    key={city}
+                    type="button"
+                    className={`pill ${active ? "active" : ""}`}
+                    aria-pressed={active}
+                    onClick={() => setSearchCity(active ? "" : city)}
+                  >
+                    {city}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Blood type pills */}
           <div className="blood-pills" role="group" aria-label="Filter by blood type">
