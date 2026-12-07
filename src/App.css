@@ -1618,3 +1618,51 @@
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .compat-grid   { grid-template-columns: repeat(4, 1fr); }
 }
+
+@media print {
+  .navbar,
+  .footer,
+  .wave-bg,
+  .toast-stack,
+  .modal-footer {
+    display: none !important;
+  }
+
+  /* Hide the page behind the modal (its siblings), keeping the modal's ancestors
+     so the overlay stays in place and no blank space is printed. */
+  body:has(.modal-overlay) #root *:not(:has(.modal-overlay)):not(.modal-overlay):not(.modal-overlay *) {
+    display: none !important;
+  }
+
+  .modal-overlay {
+    position: static;
+    background: #fff;
+    backdrop-filter: none;
+    display: block;
+    padding: 0;
+    animation: none;
+  }
+
+  .modal {
+    background: #fff;
+    color: #111;
+    box-shadow: none;
+    border: none;
+    max-width: 100%;
+    animation: none;
+    overflow: visible;
+  }
+
+  /* Force readable dark text and a white background on everything inside the modal,
+     including elements that set their own theme colour. */
+  .modal *,
+  .modal-name,
+  .modal-info-value {
+    color: #111 !important;
+    background-color: transparent !important;
+  }
+
+  .modal .btn-icon {
+    display: none !important;
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { X, MapPin, CheckCircle2, Copy } from "lucide-react";
+import { X, MapPin, CheckCircle2, Copy, Printer } from "lucide-react";
 import { addToast } from "../utils/toast";
 
 function getInitials(name) {
@@ -99,6 +99,10 @@ export default function DonorModal({ donor, onClose, onRequest }) {
           <button type="button" className="btn btn-ghost" onClick={handleCopySummary} aria-label="Copy donor summary">
             <Copy size={14} style={{ marginRight: "6px" }} />
             Copy Info
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => window.print()} aria-label="Print donor summary">
+            <Printer size={14} style={{ marginRight: "6px" }} />
+            Print
           </button>
           {donor.requested ? (
             <div className="btn-requested" style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-md)" }}>
