@@ -5,7 +5,7 @@ function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
 }
 
-export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
+export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, style }) {
   const handleCardKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -45,10 +45,20 @@ export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
         onKeyDown={(e) => e.stopPropagation()}
       >
         {donor.requested ? (
-          <div className="btn-requested">
-            <CheckCircle2 size={14} />
-            Request Sent
-          </div>
+          <>
+            <div className="btn-requested">
+              <CheckCircle2 size={14} />
+              Request Sent
+            </div>
+            <button
+              className="btn btn-ghost"
+              style={{ padding: "5px 10px", fontSize: "12px" }}
+              onClick={(e) => { e.stopPropagation(); onCancel(donor.id); }}
+              aria-label={`Undo request to ${donor.name}`}
+            >
+              Undo
+            </button>
+          </>
         ) : (
           <button
             className="btn btn-primary btn-request"

@@ -49,6 +49,12 @@ export function DonorProvider({ children }) {
     addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor.name} recorded.`, duration: 4500 });
   }, [donors]);
 
+  const cancelRequest = useCallback((id) => {
+    const donor = donors.find((d) => d.id === id);
+    setDonors((prev) => prev.map((d) => (d.id === id ? { ...d, requested: false } : d)));
+    addToast({ type: "info", title: "Request cancelled", message: `Request to ${donor?.name} withdrawn.`, duration: 3500 });
+  }, [donors]);
+
   const addDonor = useCallback((donorData) => {
     const newDonor = {
       id: Date.now(),
@@ -67,7 +73,7 @@ export function DonorProvider({ children }) {
   }, []);
 
   return (
-    <DonorContext.Provider value={{ donors, loading, requestDonor, addDonor }}>
+    <DonorContext.Provider value={{ donors, loading, requestDonor, cancelRequest, addDonor }}>
       {children}
     </DonorContext.Provider>
   );
