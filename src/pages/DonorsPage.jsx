@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { Search, SlidersHorizontal, ChevronDown, X, Link2 } from "lucide-react";
+import { addToast } from "../utils/toast";
 import { useDonors } from "../context/useDonors";
 import { useDebounce } from "../hooks/useDebounce";
 import { getTopCities } from "../utils/topCities";
@@ -21,11 +23,12 @@ const SORT_COMPARATORS = {
 
 export default function DonorsPage() {
   const { donors, loading, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
       // A ?group= query wins (the 404 page's quick chips land here, #188),
       // then the saved preference.
-      const fromQuery = new URLSearchParams(window.location.search).get("group");
+      const fromQuery = searchParams.get("group");
       if (BLOOD_GROUPS.includes(fromQuery)) return fromQuery;
       const saved = sessionStorage.getItem(GROUP_STORAGE_KEY);
       return BLOOD_GROUPS.includes(saved) ? saved : "All";
@@ -33,8 +36,9 @@ export default function DonorsPage() {
       return "All";
     }
   });
-  const [searchCity, setSearchCity] = useState("");
-  const [showAvailOnly, setShowAvailOnly] = useState(false);
+  // Filters start from the URL so a shared link opens pre-filtered (#138).
+  const [searchCity, setSearchCity] = useState(() => searchParams.get("city") ?? "");
+  const [showAvailOnly, setShowAvailOnly] = useState(() => searchParams.get("avail") === "1");
   const [showRequestedOnly, setShowRequestedOnly] = useState(false);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [sortBy, setSortBy] = useState("availability");
@@ -47,6 +51,19 @@ export default function DonorsPage() {
   const topCities = useMemo(() => getTopCities(donors, 5), [donors]);
   // Clearing the search bypasses the debounce so results reset immediately.
   const cityQuery = searchCity === "" ? "" : debouncedCity;
+
+  // Filters live in the URL so a copied link reopens the same search (#138).
+  // Each change rewrites ?group=&city=&avail= in place — replace, not push, so
+  // browser Back returns to the previous page rather than replaying keystrokes —
+  // and an all-default set clears the query string entirely. The debounced
+  // cityQuery drives this so typing writes the URL once, not per keystroke.
+  useEffect(() => {
+    const params = {};
+    if (selectedGroup !== "All") params.group = selectedGroup;
+    if (cityQuery) params.city = cityQuery;
+    if (showAvailOnly) params.avail = "1";
+    setSearchParams(params, { replace: true });
+  }, [selectedGroup, cityQuery, showAvailOnly, setSearchParams]);
 
   useEffect(() => {
     modalOpenRef.current = selectedDonor !== null;
@@ -82,6 +99,23 @@ export default function DonorsPage() {
     setShowSavedOnly(false);
     setSortBy("availability");
     setIncludeCompatible(false);
+    // Dropping the filters also drops them from the shared-URL state (#138).
+    setSearchParams({}, { replace: true });
+  };
+
+  // A filtered URL pasted into a chat reopens the exact search on the other
+  // side, so copying it is part of the feature (#138).
+  const handleCopySearchLink = async () => {
+    if (!navigator.clipboard?.writeText) {
+      addToast({ type: "error", title: "Copy failed", message: "Clipboard access is not available here.", duration: 3000 });
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      addToast({ type: "success", title: "Link copied", message: "This filtered search link is ready to share.", duration: 3000 });
+    } catch {
+      addToast({ type: "error", title: "Copy failed", message: "Please copy the address bar link manually.", duration: 3000 });
+    }
   };
 
   // "/" or Ctrl+K / Cmd+K jumps to the city search, but never while typing or while the donor dialog is open.
@@ -247,11 +281,22 @@ export default function DonorsPage() {
               {showRequestedOnly && <> · <strong>Requested only</strong></>}
               {showSavedOnly && <> · <strong>Saved only</strong></>}
             </p>
-            {(selectedGroup !== "All" || searchCity || showAvailOnly || showRequestedOnly || showSavedOnly || includeCompatible) && (
-              <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
-                Clear filters
+            <div className="results-actions" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <button
+                className="btn btn-ghost"
+                style={{ padding: "5px 14px", fontSize: "12px" }}
+                onClick={handleCopySearchLink}
+                aria-label="Copy a shareable link to these filtered results"
+              >
+                <Link2 size={13} aria-hidden="true" style={{ marginRight: "5px" }} />
+                Copy Search Link
               </button>
-            )}
+              {(selectedGroup !== "All" || searchCity || showAvailOnly || showRequestedOnly || showSavedOnly || includeCompatible) && (
+                <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
+                  Clear filters
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
