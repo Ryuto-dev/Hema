@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { addToast } from "../utils/toast";
 import WaveBackground from "../components/WaveBackground";
+import { useDonors } from "../context/useDonors";
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const CITIES = ["Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Pune", "Ahmedabad", "Surat", "Jaipur"];
@@ -37,6 +38,7 @@ export default function BecomeDonorPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const { addDonor } = useDonors();
 
   const validate = () => {
     const e = {};
@@ -64,6 +66,7 @@ export default function BecomeDonorPage() {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
+      addDonor(form);
       setSubmitted(true);
       addToast({ type: "success", title: "Welcome to Hema!", message: "Your donor profile has been registered.", duration: 5000 });
     }, 1400);
@@ -123,6 +126,9 @@ export default function BecomeDonorPage() {
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                     <Link to="/donors" className="btn btn-primary" style={{ padding: "12px", justifyContent: "center" }}>
+                      View your listing in the Directory
+                    </Link>
+                    <Link to="/donors" className="btn btn-ghost" style={{ padding: "12px", justifyContent: "center" }}>
                       Browse Other Donors
                     </Link>
                     <button className="btn btn-ghost" onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", city: "", bloodGroup: "", availability: "available", message: "", eligible: false }); }}>

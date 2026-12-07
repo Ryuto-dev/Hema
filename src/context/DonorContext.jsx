@@ -49,8 +49,25 @@ export function DonorProvider({ children }) {
     addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor.name} recorded.`, duration: 4500 });
   }, [donors]);
 
+  const addDonor = useCallback((donorData) => {
+    const newDonor = {
+      id: Date.now(),
+      name: donorData.name.trim(),
+      email: donorData.email.trim(),
+      city: donorData.city,
+      phone: donorData.phone.trim(),
+      company: "Community Volunteer",
+      bloodGroup: donorData.bloodGroup,
+      available: donorData.availability === "available",
+      requested: false,
+      donationCount: 0,
+      lastDonated: "New donor",
+    };
+    setDonors((prev) => [newDonor, ...prev]);
+  }, []);
+
   return (
-    <DonorContext.Provider value={{ donors, loading, requestDonor }}>
+    <DonorContext.Provider value={{ donors, loading, requestDonor, addDonor }}>
       {children}
     </DonorContext.Provider>
   );
