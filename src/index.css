@@ -417,6 +417,14 @@ textarea.input {
 /* ─────────────────────────────────────
    Scrollbar
 ───────────────────────────────────── */
+/* Keyboard focus visibility (WCAG 2.4.7, #190): one global rule covers every
+   interactive control; per-component rules already in place keep their crisper
+   rings. Mouse clicks do not match :focus-visible. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
@@ -424,6 +432,13 @@ textarea.input {
   border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* Standard-property scrollbar theming: thin bars tinted with the theme's
+   border token, so Light and OLED Dark both get a visible track accent. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
 
 /* ─────────────────────────────────────
    Selection
