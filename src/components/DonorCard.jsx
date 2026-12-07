@@ -1,11 +1,11 @@
 import React from "react";
-import { MapPin, CheckCircle2, Eye } from "lucide-react";
+import { MapPin, CheckCircle2, Eye, Bookmark } from "lucide-react";
 
 function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
 }
 
-export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, style }) {
+export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
   const handleCardKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -67,6 +67,18 @@ export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, s
             aria-label={`Request ${donor.name}`}
           >
             {donor.available ? "Request Donor" : "Unavailable"}
+          </button>
+        )}
+        {onToggleSave && (
+          <button
+            type="button"
+            className={`btn-save-donor${isSaved ? " saved" : ""}`}
+            onClick={(e) => { e.stopPropagation(); onToggleSave(donor.id); }}
+            aria-label={`${isSaved ? "Remove" : "Save"} ${donor.name} ${isSaved ? "from" : "to"} shortlist`}
+            aria-pressed={isSaved}
+            title={isSaved ? "Remove from saved" : "Save donor"}
+          >
+            <Bookmark size={15} fill={isSaved ? "currentColor" : "none"} />
           </button>
         )}
         <button

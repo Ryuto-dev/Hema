@@ -19,7 +19,7 @@ const SORT_COMPARATORS = {
 };
 
 export default function DonorsPage() {
-  const { donors, loading, requestDonor, cancelRequest } = useDonors();
+  const { donors, loading, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
       const saved = sessionStorage.getItem(GROUP_STORAGE_KEY);
@@ -31,6 +31,7 @@ export default function DonorsPage() {
   const [searchCity, setSearchCity] = useState("");
   const [showAvailOnly, setShowAvailOnly] = useState(false);
   const [showRequestedOnly, setShowRequestedOnly] = useState(false);
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [sortBy, setSortBy] = useState("availability");
   const [includeCompatible, setIncludeCompatible] = useState(false);
   const [selectedDonor, setSelectedDonor] = useState(null);
@@ -62,15 +63,18 @@ export default function DonorsPage() {
     .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
     .filter((d) => !showAvailOnly || d.available)
     .filter((d) => !showRequestedOnly || d.requested)
+    .filter((d) => !showSavedOnly || savedIds.includes(d.id))
     .sort(SORT_COMPARATORS[sortBy]);
 
   const requestedCount = donors.filter((d) => d.requested).length;
+  const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
 
   const clearFilters = () => {
     setSelectedGroup("All");
     setSearchCity("");
     setShowAvailOnly(false);
     setShowRequestedOnly(false);
+    setShowSavedOnly(false);
     setSortBy("availability");
     setIncludeCompatible(false);
   };
@@ -167,6 +171,15 @@ export default function DonorsPage() {
                 Requested Only
                 {requestedCount > 0 && <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{requestedCount}</span>}
               </button>
+              {/* Saved shortlist toggle */}
+              <button
+                className={`toggle-btn ${showSavedOnly ? "on" : ""}`}
+                onClick={() => setShowSavedOnly(!showSavedOnly)}
+                aria-pressed={showSavedOnly}
+              >
+                Saved
+                <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{savedCount}</span>
+              </button>
               {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
               <button
                 className={`toggle-btn ${includeCompatible ? "on" : ""}`}
@@ -226,8 +239,9 @@ export default function DonorsPage() {
               {cityQuery && <> · City contains <strong>"{cityQuery}"</strong></>}
               {showAvailOnly && <> · <strong>Available only</strong></>}
               {showRequestedOnly && <> · <strong>Requested only</strong></>}
+              {showSavedOnly && <> · <strong>Saved only</strong></>}
             </p>
-            {(selectedGroup !== "All" || searchCity || showAvailOnly || showRequestedOnly || includeCompatible) && (
+            {(selectedGroup !== "All" || searchCity || showAvailOnly || showRequestedOnly || showSavedOnly || includeCompatible) && (
               <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
                 Clear filters
               </button>
@@ -283,6 +297,8 @@ export default function DonorsPage() {
                   onRequest={requestDonor}
                   onCancel={cancelRequest}
                   onViewDetails={setSelectedDonor}
+                  isSaved={savedIds.includes(donor.id)}
+                  onToggleSave={toggleSaveDonor}
                   style={{ animationDelay: `${Math.min(i * 35, 280)}ms` }}
                 />
               ))

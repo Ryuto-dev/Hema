@@ -3,10 +3,29 @@ import { addToast } from "../utils/toast";
 import { DonorContext } from "./context";
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+const SAVED_DONORS_KEY = "hema-saved-donors";
+
+function readSavedIds() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SAVED_DONORS_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export function DonorProvider({ children }) {
   const [donors, setDonors] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [savedIds, setSavedIds] = useState(readSavedIds);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SAVED_DONORS_KEY, JSON.stringify(savedIds));
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [savedIds]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -55,6 +74,15 @@ export function DonorProvider({ children }) {
     addToast({ type: "info", title: "Request cancelled", message: `Request to ${donor?.name} withdrawn.`, duration: 3500 });
   }, [donors]);
 
+  const toggleSaveDonor = useCallback((id) => {
+    const donor = donors.find((d) => d.id === id);
+    const isSaved = savedIds.includes(id);
+    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    addToast(isSaved
+      ? { type: "info", title: "Removed from saved", message: `${donor?.name ?? "Donor"} removed from your shortlist.`, duration: 3000 }
+      : { type: "success", title: "Donor saved", message: `${donor?.name ?? "Donor"} added to your shortlist.`, duration: 3000 });
+  }, [donors, savedIds]);
+
   const addDonor = useCallback((donorData) => {
     const newDonor = {
       id: Date.now(),
@@ -73,7 +101,7 @@ export function DonorProvider({ children }) {
   }, []);
 
   return (
-    <DonorContext.Provider value={{ donors, loading, requestDonor, cancelRequest, addDonor }}>
+    <DonorContext.Provider value={{ donors, loading, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }}>
       {children}
     </DonorContext.Provider>
   );
