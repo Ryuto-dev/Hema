@@ -44,8 +44,9 @@ export function DonorProvider({ children }) {
 
   const requestDonor = useCallback((id) => {
     const donor = donors.find((d) => d.id === id);
+    if (!donor || !donor.available || donor.requested) return;
     setDonors((prev) => prev.map((d) => d.id === id ? { ...d, requested: true } : d));
-    addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor?.name} recorded.`, duration: 4500 });
+    addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor.name} recorded.`, duration: 4500 });
   }, [donors]);
 
   return (
