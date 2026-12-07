@@ -8,6 +8,13 @@ function getInitials(name) {
 
 export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
   const closeRef = useRef(null);
+  const modalRef = useRef(null);
+
+  // Everything a keyboard user can reach inside the dialog, in DOM order.
+  const focusables = () =>
+    modalRef.current?.querySelectorAll(
+      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+    ) ?? [];
 
   const handleCopySummary = async () => {
     const summary = `Donor: ${donor.name} | Blood Type: ${donor.bloodGroup} | City: ${donor.city} | Status: ${donor.available ? "Available" : "Unavailable"}`;
@@ -24,10 +31,30 @@ export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
   };
 
   useEffect(() => {
+    // The trigger (a donor card's button) holds focus when this mounts; keep
+    // it so closing the dialog can hand focus straight back to it (#132).
+    const previouslyFocused = document.activeElement;
     closeRef.current?.focus();
-    const handler = (e) => { if (e.key === "Escape") onClose(); };
+    const handler = (e) => {
+      if (e.key === "Escape") { onClose(); return; }
+      // Tab and Shift+Tab cycle strictly inside the dialog (#132).
+      if (e.key !== "Tab" || !modalRef.current) return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active = document.activeElement;
+      const outside = !modalRef.current.contains(active);
+      if (e.shiftKey ? active === first || outside : active === last || outside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
     document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
+    return () => {
+      document.removeEventListener("keydown", handler);
+      previouslyFocused?.focus?.();
+    };
   }, [onClose]);
 
   useEffect(() => {
@@ -49,7 +76,7 @@ export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
       aria-modal="true"
       aria-labelledby="modal-name"
     >
-      <div className="modal">
+      <div className="modal" ref={modalRef}>
         <div className="modal-header">
           <div>
             <div className="modal-avatar">{getInitials(donor.name)}</div>
