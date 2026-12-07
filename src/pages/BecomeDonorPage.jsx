@@ -8,6 +8,18 @@ import { useDonors } from "../context/useDonors";
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const CITIES = ["Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Pune", "Ahmedabad", "Surat", "Jaipur"];
 
+// The order validation reports in, and the id of the field each error
+// describes — focus lands on the first invalid one on submit (#135).
+const FIELD_ORDER = ["name", "bloodGroup", "email", "phone", "city", "eligible"];
+const FIELD_IDS = {
+  name: "donor-name",
+  bloodGroup: "donor-blood-group",
+  email: "donor-email",
+  phone: "donor-phone",
+  city: "donor-city",
+  eligible: "eligibility-check",
+};
+
 const benefits = [
   {
     icon: "❤️",
@@ -62,7 +74,14 @@ export default function BecomeDonorPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      // Move focus to the first invalid field so keyboard and screen reader
+      // users land where the fix is instead of at the submit button (#135).
+      const first = FIELD_ORDER.find((k) => errs[k]);
+      if (first) document.getElementById(FIELD_IDS[first])?.focus();
+      return;
+    }
     setErrors({});
     setLoading(true);
     setTimeout(() => {
@@ -146,38 +165,38 @@ export default function BecomeDonorPage() {
                   <div className="form-row">
                     <div className="form-group">
                       <label className="form-label">Full Name *</label>
-                      <input className={`input ${errors.name ? "input-error" : ""}`} placeholder="John Doe" value={form.name} onChange={(e) => set("name", e.target.value)} />
-                      {errors.name && <span style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.name}</span>}
+                      <input id="donor-name" className={`input ${errors.name ? "input-error" : ""}`} placeholder="John Doe" value={form.name} onChange={(e) => set("name", e.target.value)} aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? "err-name" : undefined} />
+                      {errors.name && <span id="err-name" style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.name}</span>}
                     </div>
                     <div className="form-group">
                       <label className="form-label">Blood Group *</label>
-                      <select className={`input select ${errors.bloodGroup ? "input-error" : ""}`} value={form.bloodGroup} onChange={(e) => set("bloodGroup", e.target.value)}>
+                      <select id="donor-blood-group" className={`input select ${errors.bloodGroup ? "input-error" : ""}`} value={form.bloodGroup} onChange={(e) => set("bloodGroup", e.target.value)} aria-invalid={errors.bloodGroup ? true : undefined} aria-describedby={errors.bloodGroup ? "err-bloodGroup" : undefined}>
                         <option value="">Select type</option>
                         {BLOOD_GROUPS.map((bg) => <option key={bg} value={bg}>{bg}</option>)}
                       </select>
-                      {errors.bloodGroup && <span style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.bloodGroup}</span>}
+                      {errors.bloodGroup && <span id="err-bloodGroup" style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.bloodGroup}</span>}
                     </div>
                   </div>
 
                   <div className="form-group">
                     <label className="form-label">Email Address *</label>
-                    <input className={`input ${errors.email ? "input-error" : ""}`} type="email" placeholder="john@example.com" value={form.email} onChange={(e) => set("email", e.target.value)} />
-                    {errors.email && <span style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.email}</span>}
+                    <input id="donor-email" className={`input ${errors.email ? "input-error" : ""}`} type="email" placeholder="john@example.com" value={form.email} onChange={(e) => set("email", e.target.value)} aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? "err-email" : undefined} />
+                    {errors.email && <span id="err-email" style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.email}</span>}
                   </div>
 
                   <div className="form-row">
                     <div className="form-group">
                       <label className="form-label">Phone Number *</label>
-                      <input className={`input ${errors.phone ? "input-error" : ""}`} type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
-                      {errors.phone && <span style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.phone}</span>}
+                      <input id="donor-phone" className={`input ${errors.phone ? "input-error" : ""}`} type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={(e) => set("phone", e.target.value)} aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? "err-phone" : undefined} />
+                      {errors.phone && <span id="err-phone" style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.phone}</span>}
                     </div>
                     <div className="form-group">
                       <label className="form-label">City *</label>
-                      <select className={`input select ${errors.city ? "input-error" : ""}`} value={form.city} onChange={(e) => set("city", e.target.value)}>
+                      <select id="donor-city" className={`input select ${errors.city ? "input-error" : ""}`} value={form.city} onChange={(e) => set("city", e.target.value)} aria-invalid={errors.city ? true : undefined} aria-describedby={errors.city ? "err-city" : undefined}>
                         <option value="">Select city</option>
                         {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
                       </select>
-                      {errors.city && <span style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.city}</span>}
+                      {errors.city && <span id="err-city" style={{ fontSize: "12px", color: "var(--color-primary)", marginTop: "4px", display: "block" }}>{errors.city}</span>}
                     </div>
                   </div>
 
@@ -201,13 +220,15 @@ export default function BecomeDonorPage() {
                       id="eligibility-check"
                       checked={form.eligible}
                       onChange={(e) => set("eligible", e.target.checked)}
+                      aria-invalid={errors.eligible ? true : undefined}
+                      aria-describedby={errors.eligible ? "err-eligible" : undefined}
                       style={{ marginTop: "4px", accentColor: "var(--color-primary)" }}
                     />
                     <label htmlFor="eligibility-check" style={{ fontSize: "14px", color: "var(--color-text-muted)", cursor: "pointer" }}>
                       I confirm that I am between 18-65 years of age, weigh at least 50 kg, and have no known temporary medical deferrals.
                     </label>
                   </div>
-                  {errors.eligible && <p className="form-error" style={{ fontSize: "13px", color: "#E11D48", marginTop: "4px" }}>{errors.eligible}</p>}
+                  {errors.eligible && <p id="err-eligible" className="form-error" style={{ fontSize: "13px", color: "#E11D48", marginTop: "4px" }}>{errors.eligible}</p>}
 
                   <button type="submit" className="btn btn-primary form-submit" disabled={loading}>
                     {loading ? "Registering…" : "Register as Donor"}
