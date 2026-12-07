@@ -77,10 +77,16 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
             {/* ── Right actions ── */}
             <div className="navbar-right">
               {liveCount !== null && (
-                <div className="navbar-live-pill" aria-live="polite">
+                <Link
+                  to="/donors"
+                  className="navbar-live-pill"
+                  aria-live="polite"
+                  aria-label={`${liveCount} available blood donors, view directory`}
+                  title="Browse available donors"
+                >
                   <span className="live-dot" />
                   {liveCount} available
-                </div>
+                </Link>
               )}
 
               <button
