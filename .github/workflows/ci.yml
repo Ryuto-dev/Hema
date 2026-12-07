@@ -37,6 +37,9 @@ jobs:
       - name: 🔗 Markdown Relative Link Audit
         run: node scratch/check-links.mjs
 
+      - name: 🧪 Unit Tests (node --test)
+        run: npm run test:unit
+
       - name: 🧹 ESLint Code Quality
         run: npm run lint
 
