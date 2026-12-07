@@ -15,6 +15,8 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled,   setScrolled]   = useState(false);
 
+  const themeToggleLabel = darkMode ? "Switch to light mode" : "Switch to dark mode";
+
   /* Add shadow on scroll */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -82,11 +84,13 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
               )}
 
               <button
+                type="button"
                 className="btn btn-icon"
                 onClick={() => setDarkMode(!darkMode)}
-                aria-label={darkMode ? "Light mode" : "Dark mode"}
+                aria-label={themeToggleLabel}
+                title={themeToggleLabel}
               >
-                {darkMode ? <Sun size={15} /> : <Moon size={15} />}
+                {darkMode ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
               </button>
 
               {/* Mobile hamburger */}
