@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Link } from "react-router-dom";
 import { ChevronDown, Droplets, Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
@@ -69,6 +70,7 @@ export default function HowItWorksPage() {
   const closeCompat = useCallback(() => setCompatOpen(false), []);
   const compatTriggerRef = useRef(null);
 
+  useDocumentTitle("How It Works | HEMA - Blood Donor Finder", "Learn how HEMA connects patients with compatible blood donors, from searching to sending a request.");
   return (
     <div className="page-wrapper">
       {/* Page Hero */}
