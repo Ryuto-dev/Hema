@@ -19,7 +19,7 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
 <!-- CONTRIBUTORS-START -->
 <div align="center">
 
-[![Contributors Count](https://img.shields.io/badge/Contributors-16-E11D48?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheVicky1/Hema/graphs/contributors)
+[![Contributors Count](https://img.shields.io/badge/Contributors-17-E11D48?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheVicky1/Hema/graphs/contributors)
 
 <table>
   <tbody>
@@ -121,6 +121,14 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
         </a>
       </td>
       <td align="center">
+        <a href="https://github.com/jay23606">
+          <img src="https://avatars.githubusercontent.com/u/4602056?v=4&s=128" width="64px;" alt="@jay23606" style="border-radius: 50%;" /><br />
+          <sub><b>@jay23606</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
         <a href="https://github.com/rishav-raj-genx">
           <img src="https://avatars.githubusercontent.com/u/258543216?v=4&s=128" width="64px;" alt="@rishav-raj-genx" style="border-radius: 50%;" /><br />
           <sub><b>@rishav-raj-genx</b></sub>
@@ -130,7 +138,7 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
   </tbody>
 </table>
 
-*A huge thank you to all 16 active contributors who have helped build the HEMA platform!*
+*A huge thank you to all 17 active contributors who have helped build the HEMA platform!*
 
 </div>
 <!-- CONTRIBUTORS-END -->
