@@ -1770,3 +1770,15 @@
 .route-error-retry:hover {
   background: var(--color-primary-subtle);
 }
+
+/* 404 quick blood-group chips (#188): pill-sized, theme-aware via the ghost
+   button tokens they already use. */
+.notfound-group-chip {
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.notfound-group-chip:hover {
+  background: var(--color-primary-subtle);
+}

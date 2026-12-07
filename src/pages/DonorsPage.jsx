@@ -22,6 +22,10 @@ export default function DonorsPage() {
   const { donors, loading, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
+      // A ?group= query wins (the 404 page's quick chips land here, #188),
+      // then the saved preference.
+      const fromQuery = new URLSearchParams(window.location.search).get("group");
+      if (BLOOD_GROUPS.includes(fromQuery)) return fromQuery;
       const saved = sessionStorage.getItem(GROUP_STORAGE_KEY);
       return BLOOD_GROUPS.includes(saved) ? saved : "All";
     } catch {
