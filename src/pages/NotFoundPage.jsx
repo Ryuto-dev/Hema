@@ -1,8 +1,10 @@
 import React from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Link } from "react-router-dom";
 import WaveBackground from "../components/WaveBackground";
 
 export default function NotFoundPage() {
+  useDocumentTitle("Page Not Found | HEMA - Blood Donor Finder", "The page you are looking for could not be found. Return to HEMA to find blood donors near you.");
   return (
     <div
       className="page-wrapper"

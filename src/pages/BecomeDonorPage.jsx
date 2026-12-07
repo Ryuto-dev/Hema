@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Link } from "react-router-dom";
 import { addToast } from "../utils/toast";
 import WaveBackground from "../components/WaveBackground";
@@ -77,6 +78,7 @@ export default function BecomeDonorPage() {
     if (errors[k]) setErrors((p) => { const n = { ...p }; delete n[k]; return n; });
   };
 
+  useDocumentTitle("Become a Donor | HEMA - Blood Donor Finder", "Register as a blood donor on HEMA and help patients in your community find you when they need blood.");
   return (
     <div className="page-wrapper donate-page">
       <section className="page-hero">

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
 import { useDonors } from "../context/useDonors";
 import { useDebounce } from "../hooks/useDebounce";
@@ -89,6 +90,7 @@ export default function DonorsPage() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  useDocumentTitle("Find Blood Donors | HEMA - Blood Donor Finder", "Search and filter available blood donors by blood group and city on HEMA.");
   return (
     <div className="page-wrapper">
       {/* Page Hero */}
