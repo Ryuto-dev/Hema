@@ -38,7 +38,14 @@ export default function DonorsPage() {
   const [showRequestedOnly, setShowRequestedOnly] = useState(false);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [sortBy, setSortBy] = useState("availability");
-  const [includeCompatible, setIncludeCompatible] = useState(false);
+  const [includeCompatible, setIncludeCompatible] = useState(() => {
+    try {
+      // ?compatible=1 comes from the CompatibilityModal "Find donors" CTA.
+      return new URLSearchParams(window.location.search).get("compatible") === "1";
+    } catch {
+      return false;
+    }
+  });
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
