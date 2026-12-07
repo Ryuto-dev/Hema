@@ -6,6 +6,7 @@ import DonorCard from "../components/DonorCard";
 import SkeletonCard from "../components/SkeletonCard";
 import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
+import { isCompatibleDonor } from "../utils/compatibility";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -22,6 +23,7 @@ export default function DonorsPage() {
   });
   const [searchCity, setSearchCity] = useState("");
   const [showAvailOnly, setShowAvailOnly] = useState(false);
+  const [includeCompatible, setIncludeCompatible] = useState(false);
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
@@ -42,7 +44,10 @@ export default function DonorsPage() {
   }, [selectedGroup]);
 
   const filtered = donors
-    .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
+    .filter((d) =>
+      selectedGroup === "All" ||
+      (includeCompatible ? isCompatibleDonor(selectedGroup, d.bloodGroup) : d.bloodGroup === selectedGroup)
+    )
     .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
     .filter((d) => !showAvailOnly || d.available)
     .sort((a, b) => b.available - a.available);
@@ -51,6 +56,7 @@ export default function DonorsPage() {
     setSelectedGroup("All");
     setSearchCity("");
     setShowAvailOnly(false);
+    setIncludeCompatible(false);
   };
 
   // "/" jumps to the city search, but never while typing or while the donor dialog is open.
@@ -122,6 +128,15 @@ export default function DonorsPage() {
                 <SlidersHorizontal size={14} />
                 {showAvailOnly ? "Available Only" : "Show All"}
               </button>
+              {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
+              <button
+                className={`toggle-btn ${includeCompatible ? "on" : ""}`}
+                onClick={() => setIncludeCompatible(!includeCompatible)}
+                disabled={selectedGroup === "All"}
+                aria-pressed={includeCompatible}
+              >
+                Include Compatible
+              </button>
             </div>
           </div>
 
@@ -132,7 +147,10 @@ export default function DonorsPage() {
               <button
                 key={bg}
                 className={`pill ${selectedGroup === bg ? "active" : ""}`}
-                onClick={() => setSelectedGroup(bg)}
+                onClick={() => {
+                  setSelectedGroup(bg);
+                  if (bg === "All") setIncludeCompatible(false);
+                }}
                 aria-pressed={selectedGroup === bg}
               >
                 {bg}
@@ -144,11 +162,11 @@ export default function DonorsPage() {
           <div className="results-bar" style={{ marginTop: "14px" }}>
             <p className="results-text">
               Showing <strong>{filtered.length}</strong> of {donors.length} donors
-              {selectedGroup !== "All" && <> · Blood type <strong>{selectedGroup}</strong></>}
+              {selectedGroup !== "All" && <> · Blood type <strong>{selectedGroup}</strong>{includeCompatible && <> (incl. compatible)</>}</>}
               {cityQuery && <> · City contains <strong>"{cityQuery}"</strong></>}
               {showAvailOnly && <> · <strong>Available only</strong></>}
             </p>
-            {(selectedGroup !== "All" || searchCity || showAvailOnly) && (
+            {(selectedGroup !== "All" || searchCity || showAvailOnly || includeCompatible) && (
               <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
                 Clear filters
               </button>

@@ -1,18 +1,33 @@
 import React, { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import {
+  BLOOD_GROUPS,
+  COMPATIBLE_DONORS_FOR,
+  COMPATIBLE_RECIPIENTS_FOR,
+} from "../utils/compatibility";
 
-const COMPATIBILITY_RULES = {
-  "O-":  { donateTo: ["O-","O+","A-","A+","B-","B+","AB-","AB+"], receiveFrom: ["O-"], tag: "Universal Red Cell Donor" },
-  "O+":  { donateTo: ["O+","A+","B+","AB+"], receiveFrom: ["O-","O+"], tag: "High Demand Type" },
-  "A-":  { donateTo: ["A-","A+","AB-","AB+"], receiveFrom: ["O-","A-"], tag: "Rare Group" },
-  "A+":  { donateTo: ["A+","AB+"], receiveFrom: ["O-","O+","A-","A+"], tag: "Common Type" },
-  "B-":  { donateTo: ["B-","B+","AB-","AB+"], receiveFrom: ["O-","B-"], tag: "Rare Group" },
-  "B+":  { donateTo: ["B+","AB+"], receiveFrom: ["O-","O+","B-","B+"], tag: "High Prevalence" },
-  "AB-": { donateTo: ["AB-","AB+"], receiveFrom: ["O-","A-","B-","AB-"], tag: "Universal Plasma Donor" },
-  "AB+": { donateTo: ["AB+"], receiveFrom: ["O-","O+","A-","A+","B-","B+","AB-","AB+"], tag: "Universal Red Cell Recipient" },
+const COMPATIBILITY_TAGS = {
+  "O-": "Universal Red Cell Donor",
+  "O+": "High Demand Type",
+  "A-": "Rare Group",
+  "A+": "Common Type",
+  "B-": "Rare Group",
+  "B+": "High Prevalence",
+  "AB-": "Universal Plasma Donor",
+  "AB+": "Universal Red Cell Recipient",
 };
 
-const BLOOD_TYPES = Object.keys(COMPATIBILITY_RULES);
+const BLOOD_TYPES = BLOOD_GROUPS;
+const COMPATIBILITY_RULES = Object.fromEntries(
+  BLOOD_TYPES.map((bloodType) => [
+    bloodType,
+    {
+      donateTo: COMPATIBLE_RECIPIENTS_FOR[bloodType],
+      receiveFrom: COMPATIBLE_DONORS_FOR[bloodType],
+      tag: COMPATIBILITY_TAGS[bloodType],
+    },
+  ]),
+);
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
