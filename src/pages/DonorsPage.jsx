@@ -8,6 +8,7 @@ import SkeletonCard from "../components/SkeletonCard";
 import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
 import { isCompatibleDonor } from "../utils/compatibility";
+import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -74,14 +75,13 @@ export default function DonorsPage() {
     setIncludeCompatible(false);
   };
 
-  // "/" jumps to the city search, but never while typing or while the donor dialog is open.
+  // "/" or Ctrl+K / Cmd+K jumps to the city search, but never while typing or while the donor dialog is open.
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key !== "/") return;
+      if (!isSearchFocusShortcut(event)) return;
       // Keep keyboard focus inside the aria-modal dialog while a donor is selected.
       if (modalOpenRef.current) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
+      if (isTypingTarget(document.activeElement)) return;
       event.preventDefault();
       searchInputRef.current?.focus();
     };
@@ -119,8 +119,12 @@ export default function DonorsPage() {
                   placeholder="Search by city…"
                   value={searchCity}
                   onChange={(e) => setSearchCity(e.target.value)}
+                  onKeyDown={(e) => handleSearchEscape(e, searchCity, () => setSearchCity(""))}
                   aria-label="Search by city"
                 />
+                {!searchCity && (
+                  <kbd className="search-kbd" aria-hidden="true">/</kbd>
+                )}
                 {searchCity && (
                   <button
                     className="search-clear"
