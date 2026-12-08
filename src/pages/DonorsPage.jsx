@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useSearchParams } from "react-router-dom";
-import { Search, SlidersHorizontal, ChevronDown, X, Link2 } from "lucide-react";
+import { Search, SlidersHorizontal, ChevronDown, X, Link2, Copy } from "lucide-react";
 import { addToast } from "../utils/toast";
+import { formatRequestedSummary } from "../utils/requestedSummary";
 import { useDonors } from "../context/useDonors";
 import { useDebounce } from "../hooks/useDebounce";
 import { getTopCities } from "../utils/topCities";
@@ -101,6 +102,23 @@ export default function DonorsPage() {
 
   const requestedCount = donors.filter((d) => d.requested).length;
   const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
+
+  // One click copies every donor currently marked as requested, so the whole
+  // list can be pasted into a message to a hospital coordinator (#205).
+  const handleCopyRequestList = async () => {
+    if (!navigator.clipboard?.writeText) {
+      addToast({ type: "error", title: "Copy failed", message: "Clipboard access is not available here.", duration: 3000 });
+      return;
+    }
+    try {
+      const summary = formatRequestedSummary(donors);
+      await navigator.clipboard.writeText(summary);
+      const n = donors.filter((d) => d.requested).length;
+      addToast({ type: "success", title: "Copied!", message: `${n} requested donor${n === 1 ? "" : "s"} copied to clipboard.`, duration: 3000 });
+    } catch {
+      addToast({ type: "error", title: "Copy failed", message: "Please copy details manually.", duration: 3000 });
+    }
+  };
 
   const clearFilters = () => {
     setSelectedGroup("All");
@@ -222,6 +240,18 @@ export default function DonorsPage() {
                 Requested Only
                 {requestedCount > 0 && <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{requestedCount}</span>}
               </button>
+              {/* Copy the whole requested list to share it */}
+              {requestedCount > 0 && (
+                <button
+                  type="button"
+                  className="toggle-btn"
+                  onClick={handleCopyRequestList}
+                  aria-label="Copy requested donor list"
+                >
+                  <Copy size={14} style={{ marginRight: "6px" }} />
+                  Copy Request List
+                </button>
+              )}
               {/* Saved shortlist toggle */}
               <button
                 className={`toggle-btn ${showSavedOnly ? "on" : ""}`}
