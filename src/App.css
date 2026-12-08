@@ -1217,6 +1217,9 @@
   .compat-cell {
     transition: none;
   }
+  .toast-progress {
+    display: none;
+  }
 }
 
 /* ─────────────────────────────────────
@@ -1233,6 +1236,7 @@
 }
 
 .toast {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1245,9 +1249,31 @@
   animation: slideInRight 0.32s var(--ease-spring) forwards;
   min-width: 280px;
   max-width: 360px;
+  overflow: hidden;
 }
 
 .toast.exit { animation: slideOutRight 0.22s var(--ease-out) forwards; }
+
+/* Bottom progress bar for the auto-dismiss timer; pauses while the toast is
+   hovered so reading it and the paused timer stay in sync (#145). */
+.toast-progress {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--color-primary);
+  opacity: 0.35;
+  transform-origin: left;
+  animation-name: toastProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.toast:hover .toast-progress { animation-play-state: paused; }
+
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
 
 .toast-icon {
   width: 32px; height: 32px;
