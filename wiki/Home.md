@@ -8,10 +8,26 @@
     Production documentation for the open-source emergency blood donor discovery web application built with <strong>React 19</strong>, <strong>Vite 7</strong>, and <strong>React Router v7</strong>.
   </p>
   <p>
-    <a href="https://hema-blood.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-hema--blood.vercel.app-E11D48?style=for-the-badge" alt="Live Demo" /></a>
-    <a href="https://github.com/TheVicky1/Hema"><img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" /></a>
-    <a href="https://github.com/TheVicky1/Hema"><img src="https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 7" /></a>
-    <a href="https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/badge/Good_First_Issues-Open-10B981?style=for-the-badge" alt="Good First Issues" /></a>
+    <a href="https://hema-blood.vercel.app/"><img src="https://img.shields.io/badge/LIVE_APP-HEMA--BLOOD.VERCEL.APP-E11D48?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" /></a>
+    <a href="https://github.com/TheVicky1/Hema/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/TheVicky1/Hema/ci.yml?branch=main&style=for-the-badge&logo=github&label=CI" alt="Continuous Integration" /></a>
+    <a href="https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/TheVicky1/Hema/good%20first%20issue?style=for-the-badge&color=8B5CF6&label=GOOD%20FIRST%20ISSUES" alt="Good First Issues" /></a>
+    <a href="https://github.com/TheVicky1/Hema/graphs/contributors"><img src="https://img.shields.io/github/contributors/TheVicky1/Hema?style=for-the-badge&color=EAB308&label=CONTRIBUTORS" alt="Contributors" /></a>
+    <a href="https://github.com/TheVicky1/Hema"><img src="https://img.shields.io/badge/HACKTOBERFEST-2026-F472B6?style=for-the-badge" alt="Hacktoberfest 2026" /></a>
+  </p>
+  <p>
+    <a href="https://react.dev"><img src="https://img.shields.io/badge/REACT-19.2-111827?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" /></a>
+    <a href="https://vite.dev"><img src="https://img.shields.io/badge/VITE-7.3-111827?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite 7" /></a>
+    <a href="https://reactrouter.com"><img src="https://img.shields.io/badge/REACT_ROUTER-V7-111827?style=for-the-badge&logo=reactrouter&logoColor=CA4245" alt="React Router v7" /></a>
+    <a href="https://nodejs.org"><img src="https://img.shields.io/badge/NODE.JS-20%2B-111827?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js 20+" /></a>
+    <a href="https://lucide.dev"><img src="https://img.shields.io/badge/LUCIDE-ICONS-111827?style=for-the-badge&logo=lucide&logoColor=F56565" alt="Lucide Icons" /></a>
+  </p>
+  <p>
+    <a href="https://hema-blood.vercel.app/">Live Demo</a> &middot;
+    <a href="11-Development">Quick Start</a> &middot;
+    <a href="02-Features">Core Features</a> &middot;
+    <a href="03-Architecture">Architecture</a> &middot;
+    <a href="https://github.com/TheVicky1/Hema/labels/good%20first%20issue">Good First Issues</a> &middot;
+    <a href="21-FAQ">FAQ</a>
   </p>
 </div>
 
