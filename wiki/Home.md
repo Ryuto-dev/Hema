@@ -12,8 +12,7 @@
     <a href="https://github.com/TheVicky1/Hema/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/TheVicky1/Hema/ci.yml?branch=main&style=for-the-badge&logo=github&label=CI" alt="Continuous Integration" height="26" /></a>
     <a href="https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/TheVicky1/Hema/good%20first%20issue?style=for-the-badge&color=8B5CF6&label=ISSUES" alt="Good First Issues" height="26" /></a>
     <a href="https://github.com/TheVicky1/Hema/graphs/contributors"><img src="https://img.shields.io/github/contributors/TheVicky1/Hema?style=for-the-badge&color=EAB308&label=CONTRIBUTORS" alt="Contributors" height="26" /></a>
-  </p>
-  <p>
+    <br />
     <a href="https://react.dev"><img src="https://img.shields.io/badge/REACT-19.2-111827?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" height="26" /></a>
     <a href="https://vite.dev"><img src="https://img.shields.io/badge/VITE-7.3-111827?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite 7" height="26" /></a>
     <a href="https://reactrouter.com"><img src="https://img.shields.io/badge/ROUTER-V7-111827?style=for-the-badge&logo=reactrouter&logoColor=CA4245" alt="React Router v7" height="26" /></a>
