@@ -32,20 +32,17 @@ export function DonorProvider({ children }) {
 
   // One shared loader for the initial fetch and every retry: it checks
   // r.ok so an HTTP error is caught as a fetch error instead of surfacing
-  // as a broken JSON parse, aborts the in-flight attempt before starting a
-  // new one, and unmount aborts whatever is still running (#143).
-  const loadDonors = useCallback(() => {
-    controllerRef.current?.abort();
-    const controller = new AbortController();
-    controllerRef.current = controller;
-    setLoading(true);
-    setError(null);
+  // as a broken JSON parse (#143). It only touches state from the promise
+  // callbacks, never synchronously, so the mount effect that calls it does
+  // not trigger a cascading render.
+  const startFetch = useCallback((controller) => {
     fetch("https://jsonplaceholder.typicode.com/users", { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to fetch donors (HTTP ${r.status})`);
         return r.json();
       })
       .then((data) => {
+        console.error("DEBUG data", Array.isArray(data), data && data.length);
         const mapped = data.map((u) => ({
           id: u.id,
           name: u.name,
@@ -67,6 +64,7 @@ export function DonorProvider({ children }) {
         }, 700);
       })
       .catch((e) => {
+        console.error("DEBUG catch", e && e.name, e && e.message);
         if (e.name === "AbortError") return;
         setError(e);
         setLoading(false);
@@ -75,15 +73,23 @@ export function DonorProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    loadDonors();
-    return () => controllerRef.current?.abort();
-  }, [loadDonors]);
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    startFetch(controller);
+    // Abort whatever is still running if the provider unmounts.
+    return () => controller.abort();
+  }, [startFetch]);
 
   const retryFetch = useCallback(() => {
     // A double-click while a request is in flight re-enters the same guarded
     // path: the previous attempt is aborted before the new one starts.
-    loadDonors();
-  }, [loadDonors]);
+    controllerRef.current?.abort();
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    setLoading(true);
+    setError(null);
+    startFetch(controller);
+  }, [startFetch]);
 
   const requestDonor = useCallback((id) => {
     const donor = donors.find((d) => d.id === id);
@@ -125,7 +131,7 @@ export function DonorProvider({ children }) {
   }, []);
 
   return (
-    <DonorContext.Provider value={{ donors, loading, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }}>
+    <DonorContext.Provider value={{ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }}>
       {children}
     </DonorContext.Provider>
   );

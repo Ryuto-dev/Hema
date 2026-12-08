@@ -233,3 +233,38 @@ test("a failing initial fetch leaves the provider usable for seeded donors", asy
   assert.equal(app.ctx.current.loading, false);
   app.unmount();
 });
+
+// A response shaped like the jsonplaceholder payload the provider maps.
+const apiUsers = [
+  { id: 1, name: "Leanne Graham", email: "leanne@example.com", phone: "1-770", address: { city: "Gwenborough" }, company: { name: "Romaguera-Crona" } },
+];
+
+test("a non-ok response becomes an error instead of a parse failure", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: false, status: 500, json: async () => { throw new Error("body should not be parsed"); } });
+  const app = await mount();
+  assert.equal(app.donors().length, 0);
+  assert.equal(app.ctx.current.loading, false);
+  assert.ok(app.ctx.current.error instanceof Error);
+  assert.equal(app.ctx.current.error.message, "Failed to fetch donors (HTTP 500)");
+  app.unmount();
+  globalThis.fetch = originalFetch;
+});
+
+test("retryFetch reloads donors after a failed fetch", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => [] });
+  const app = await mount();
+  assert.equal(app.ctx.current.error.message, "Failed to fetch donors (HTTP 503)");
+
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => apiUsers });
+  app.ctx.current.retryFetch();
+  await flushTasks();
+
+  assert.equal(app.ctx.current.error, null, "error clears when the retry starts");
+  assert.equal(app.ctx.current.loading, false);
+  assert.equal(app.donors().length, 1);
+  assert.equal(app.donors()[0].name, "Leanne Graham");
+  app.unmount();
+  globalThis.fetch = originalFetch;
+});
