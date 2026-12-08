@@ -174,6 +174,7 @@ test("addDonor prepends a new donor with the expected fields", async () => {
   assert.equal(donor.requested, false);
   assert.equal(donor.donationCount, 0);
   assert.equal(donor.lastDonated, "New donor");
+  assert.equal(donor.isNew, true, "session donors carry the New badge flag (#233)");
   app.unmount();
 });
 

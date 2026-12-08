@@ -1991,3 +1991,10 @@
 [data-theme="dark"] .eligibility-item.yes {
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
+
+/* "New" badge for session-registered donors (#233) */
+.badge-new {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary-border);
+}

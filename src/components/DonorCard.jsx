@@ -27,6 +27,7 @@ export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, i
         <div className="donor-avatar">{getInitials(donor.name)}</div>
         <div className="donor-badges">
           <span className="badge badge-blood">{donor.bloodGroup}</span>
+          {donor.isNew && <span className="badge badge-new">New</span>}
           <span className={`badge ${donor.available ? "badge-available" : "badge-unavailable"}`}>
             {donor.available ? "Available" : "Unavailable"}
           </span>

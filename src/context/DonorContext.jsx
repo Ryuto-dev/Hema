@@ -96,6 +96,8 @@ export function DonorProvider({ children }) {
       requested: false,
       donationCount: 0,
       lastDonated: "New donor",
+      // Session donors stand out in the directory until the page reloads (#233).
+      isNew: true,
     };
     setDonors((prev) => [newDonor, ...prev]);
   }, []);
