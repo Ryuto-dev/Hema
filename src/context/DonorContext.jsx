@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { addToast } from "../utils/toast";
+import { playSuccessChime } from "../utils/feedback";
 import { DonorContext } from "./context";
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
@@ -65,6 +66,9 @@ export function DonorProvider({ children }) {
     const donor = donors.find((d) => d.id === id);
     if (!donor || !donor.available || donor.requested) return;
     setDonors((prev) => prev.map((d) => d.id === id ? { ...d, requested: true } : d));
+    // Sensory confirmation that the dispatch went out: a soft chime and a
+    // 15 ms pulse, both silently skipped where unsupported (#67).
+    playSuccessChime();
     addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor.name} recorded.`, duration: 4500 });
   }, [donors]);
 
