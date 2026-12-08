@@ -2,7 +2,7 @@ import React from "react";
 
 export default function SkeletonCard() {
   return (
-    <div className="skeleton-card">
+    <div className="skeleton-card" aria-hidden="true">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
         <div className="skeleton skel skel-avatar" />
         <div style={{ display: "flex", gap: "7px" }}>
