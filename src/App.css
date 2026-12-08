@@ -1991,3 +1991,20 @@
 [data-theme="dark"] .eligibility-item.yes {
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
+
+/* Continuous and decorative animations stop under Reduced Motion (WCAG 2.3.3).
+   Status indicators keep their shape and color - only the motion stops (#232). */
+@media (prefers-reduced-motion: reduce) {
+  .live-dot,
+  .skeleton,
+  .skel,
+  .wave-orb-1,
+  .wave-orb-2,
+  .wave-orb-3,
+  .wave-svg,
+  .animate-fadeUp,
+  .animate-fadeIn,
+  .animate-scaleIn {
+    animation: none;
+  }
+}
