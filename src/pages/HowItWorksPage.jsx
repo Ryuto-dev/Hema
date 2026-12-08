@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, Droplets, Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
 import CompatibilityModal from "../components/CompatibilityModal";
+import EmergencyBanner from "../components/EmergencyBanner";
 
 const steps = [
   {
@@ -73,6 +74,10 @@ export default function HowItWorksPage() {
   useDocumentTitle("How It Works | HEMA - Blood Donor Finder", "Learn how HEMA connects patients with compatible blood donors, from searching to sending a request.");
   return (
     <div className="page-wrapper">
+      <div className="container" style={{ marginTop: 16 }}>
+        <EmergencyBanner />
+      </div>
+
       {/* Page Hero */}
       <section className="page-hero">
         <WaveBackground variant="subtle" />
