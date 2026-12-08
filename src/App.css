@@ -1796,3 +1796,104 @@
 .notfound-group-chip:hover {
   background: var(--color-primary-subtle);
 }
+
+/* ─────────────────────────────────────
+   ELIGIBILITY QUICK-CHECK (#176)
+───────────────────────────────────── */
+.eligibility-check {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+}
+
+.eligibility-progress {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.eligibility-dot {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border);
+  transition: background 0.2s var(--ease-out);
+}
+
+.eligibility-dot.done { background: var(--color-primary); }
+
+.eligibility-list {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eligibility-list legend {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 0 0 8px;
+}
+
+.eligibility-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+
+.eligibility-item:hover { border-color: var(--color-primary-border); }
+
+.eligibility-item.yes {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-subtle);
+}
+
+.eligibility-item input {
+  width: auto;
+  accent-color: var(--color-primary);
+}
+
+.eligibility-item svg { color: var(--color-primary); flex-shrink: 0; }
+
+.eligibility-note {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.eligibility-success p {
+  font-size: 15px;
+  color: var(--color-text-primary);
+  margin: 0 0 12px;
+}
+
+.eligibility-success .btn { width: 100%; }
+
+.eligibility-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eligibility-reset:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+[data-theme="dark"] .eligibility-item.yes {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}

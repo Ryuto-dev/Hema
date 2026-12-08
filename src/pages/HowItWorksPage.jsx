@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, Droplets, Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
 import CompatibilityModal from "../components/CompatibilityModal";
+import EligibilityCheck from "../components/EligibilityCheck";
 
 const steps = [
   {
@@ -85,6 +86,17 @@ export default function HowItWorksPage() {
             From searching for a donor to making a life-saving connection - here's exactly
             how it works, step by step.
           </p>
+        </div>
+      </section>
+
+      {/* Eligibility Quick-Check */}
+      <section className="section">
+        <div className="container" style={{ maxWidth: "720px" }}>
+          <div className="section-header">
+            <span className="section-eyebrow">Quick-Check</span>
+            <h2 className="section-title">Am I eligible to donate today?</h2>
+          </div>
+          <EligibilityCheck />
         </div>
       </section>
 
