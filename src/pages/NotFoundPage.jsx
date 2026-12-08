@@ -6,7 +6,7 @@ import WaveBackground from "../components/WaveBackground";
 const QUICK_GROUPS = ["O-", "O+", "A+", "B+", "AB+"];
 
 export default function NotFoundPage() {
-  useDocumentTitle("Page Not Found | HEMA - Blood Donor Finder", "The page you are looking for could not be found. Return to HEMA to find blood donors near you.");
+  useDocumentTitle("Page Not Found | HEMA - Blood Donor Finder", "The page you are looking for could not be found. Return to HEMA to find blood donors near you.", "/");
 
   // A mistyped SPA route is a soft 404: ask crawlers not to index it while the
   // page is mounted, and restore the previous robots tag on unmount (#188).

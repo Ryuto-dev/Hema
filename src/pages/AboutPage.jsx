@@ -37,7 +37,7 @@ const values = [
 ];
 
 export default function AboutPage() {
-  useDocumentTitle("About | HEMA - Blood Donor Finder", "Learn about HEMA, our mission to make finding blood donors fast and simple, and the values behind the platform.");
+  useDocumentTitle("About | HEMA - Blood Donor Finder", "Learn about HEMA, our mission to make finding blood donors fast and simple, and the values behind the platform.", "/about");
   return (
     <div className="page-wrapper">
       {/* About Hero */}

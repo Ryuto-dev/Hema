@@ -72,7 +72,7 @@ export default function HowItWorksPage() {
   const closeCompat = useCallback(() => setCompatOpen(false), []);
   const compatTriggerRef = useRef(null);
 
-  useDocumentTitle("How It Works | HEMA - Blood Donor Finder", "Learn how HEMA connects patients with compatible blood donors, from searching to sending a request.");
+  useDocumentTitle("How It Works | HEMA - Blood Donor Finder", "Learn how HEMA connects patients with compatible blood donors, from searching to sending a request.", "/how-it-works");
   return (
     <div className="page-wrapper">
       <div className="container" style={{ marginTop: 16 }}>

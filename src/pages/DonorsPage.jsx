@@ -143,7 +143,7 @@ export default function DonorsPage() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  useDocumentTitle("Find Blood Donors | HEMA - Blood Donor Finder", "Search and filter available blood donors by blood group and city on HEMA.");
+  useDocumentTitle("Find Blood Donors | HEMA - Blood Donor Finder", "Search and filter available blood donors by blood group and city on HEMA.", "/donors");
   return (
     <div className="page-wrapper">
       {/* Page Hero */}
