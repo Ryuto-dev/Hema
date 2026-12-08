@@ -104,6 +104,8 @@ const fakeDocument = {
   activeElement: null,
   defaultView: null,
   createElement: (t) => new FakeNode(1, t.toUpperCase()),
+  // React renders SVG elements (the Lucide icons) through createElementNS.
+  createElementNS: (ns, t) => new FakeNode(1, t.toUpperCase()),
   createTextNode: (t) => new FakeNode(3, "#text", String(t)),
   addEventListener() {},
   removeEventListener() {},

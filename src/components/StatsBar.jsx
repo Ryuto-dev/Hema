@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Users, Activity, Droplets } from "lucide-react";
 
 const COUNT_UP_MS = 500;
 
@@ -51,15 +52,24 @@ export default function StatsBar({ total, available, bloodGroups }) {
   return (
     <div className="stats-grid">
       <div className="stat-card">
-        <div className="stat-value"><AnimatedNumber value={total} /></div>
+        <div className="stat-head">
+          <Users size={20} className="stat-icon" aria-hidden="true" />
+          <div className="stat-value"><AnimatedNumber value={total} /></div>
+        </div>
         <div className="stat-label">Registered Donors</div>
       </div>
       <div className="stat-card">
-        <div className="stat-value red"><AnimatedNumber value={available} /></div>
+        <div className="stat-head">
+          <Activity size={20} className="stat-icon stat-icon-red" aria-hidden="true" />
+          <div className="stat-value red"><AnimatedNumber value={available} /></div>
+        </div>
         <div className="stat-label">Available Now</div>
       </div>
       <div className="stat-card">
-        <div className="stat-value green"><AnimatedNumber value={bloodGroups} /></div>
+        <div className="stat-head">
+          <Droplets size={20} className="stat-icon stat-icon-green" aria-hidden="true" />
+          <div className="stat-value green"><AnimatedNumber value={bloodGroups} /></div>
+        </div>
         <div className="stat-label">Blood Types Covered</div>
       </div>
     </div>

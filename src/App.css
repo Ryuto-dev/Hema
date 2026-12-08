@@ -533,6 +533,15 @@
 
 .stat-value.red   { color: var(--color-primary); }
 .stat-value.green { color: var(--color-available); }
+.stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.stat-icon           { color: var(--color-text-muted); }
+.stat-icon-red       { color: var(--color-primary); }
+.stat-icon-green     { color: var(--color-available); }
 .stat-label {
   font-size: 13px;
   color: var(--color-text-muted);
