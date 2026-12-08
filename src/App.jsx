@@ -10,6 +10,7 @@ import Footer      from "./components/Footer";
 import ToastContainer from "./components/ToastContainer";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 const HomePage        = lazy(() => import("./pages/HomePage"));
 const DonorsPage      = lazy(() => import("./pages/DonorsPage"));
@@ -108,9 +109,11 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <DonorProvider>
-        <AppShell darkMode={darkMode} setDarkMode={setDarkMode} />
-      </DonorProvider>
+      <ErrorBoundary>
+        <DonorProvider>
+          <AppShell darkMode={darkMode} setDarkMode={setDarkMode} />
+        </DonorProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }
