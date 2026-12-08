@@ -57,15 +57,9 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/agenticsymphony-tech">
-          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
-          <sub><b>@agenticsymphony-tech</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/TariQMah">
-          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
-          <sub><b>@TariQMah</b></sub>
+        <a href="https://github.com/biplabmahato">
+          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
+          <sub><b>@biplabmahato</b></sub>
         </a>
       </td>
       <td align="center">
@@ -74,12 +68,18 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@kashyapbhesdadia</b></sub>
         </a>
       </td>
+      <td align="center">
+        <a href="https://github.com/TariQMah">
+          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
+          <sub><b>@TariQMah</b></sub>
+        </a>
+      </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/biplabmahato">
-          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
-          <sub><b>@biplabmahato</b></sub>
+        <a href="https://github.com/agenticsymphony-tech">
+          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
+          <sub><b>@agenticsymphony-tech</b></sub>
         </a>
       </td>
       <td align="center">
