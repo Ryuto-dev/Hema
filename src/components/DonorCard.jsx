@@ -1,8 +1,25 @@
 import React from "react";
-import { MapPin, CheckCircle2, Eye, Bookmark } from "lucide-react";
+import { MapPin, CheckCircle2, Copy, Eye, Bookmark } from "lucide-react";
+import { addToast } from "../utils/toast";
 
 function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
+}
+
+// Same summary format the donor modal copies, so a coordinator gets the
+// identical text from the grid without opening the modal first (#227).
+async function copyDonorSummary(donor) {
+  const summary = `Donor: ${donor.name} | Blood Type: ${donor.bloodGroup} | City: ${donor.city} | Status: ${donor.available ? "Available" : "Unavailable"}`;
+  if (!navigator.clipboard?.writeText) {
+    addToast({ type: "error", title: "Copy failed", message: "Clipboard access is not available here.", duration: 3000 });
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(summary);
+    addToast({ type: "success", title: "Copied!", message: "Donor summary copied to clipboard.", duration: 3000 });
+  } catch {
+    addToast({ type: "error", title: "Copy failed", message: "Please copy details manually.", duration: 3000 });
+  }
 }
 
 export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
@@ -69,6 +86,15 @@ export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, i
             {donor.available ? "Request Donor" : "Unavailable"}
           </button>
         )}
+        <button
+          type="button"
+          className="btn btn-ghost donor-card-copy"
+          onClick={(e) => { e.stopPropagation(); void copyDonorSummary(donor); }}
+          aria-label={`Copy details for ${donor.name}`}
+          title="Copy donor info"
+        >
+          <Copy size={14} />
+        </button>
         {onToggleSave && (
           <button
             type="button"
