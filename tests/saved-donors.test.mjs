@@ -14,17 +14,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const harness = `
 import { createElement, useContext } from "react";
 import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
 import { DonorProvider } from "./src/context/DonorContext.jsx";
 import { DonorContext } from "./src/context/context.js";
 import DonorsPage from "./src/pages/DonorsPage.jsx";
-
 function Capture({ onContext }) {
   const context = useContext(DonorContext);
   onContext?.(context);
   return createElement(DonorsPage);
 }
 
-export { createElement, createRoot, DonorProvider, Capture };
+export { createElement, createRoot, MemoryRouter, DonorProvider, Capture };
 `;
 
 const { outputFiles } = await build({
@@ -35,7 +35,7 @@ const { outputFiles } = await build({
   define: { "process.env.NODE_ENV": '"production"' },
   logLevel: "silent",
 });
-const { createElement, createRoot, DonorProvider, Capture } = await import(
+const { createElement, createRoot, MemoryRouter, DonorProvider, Capture } = await import(
   "data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64")
 );
 
@@ -211,7 +211,9 @@ async function mount(storage, { fetchImpl = async () => ({ json: async () => use
   globalThis.fetch = fetchImpl;
   const container = fakeDocument.createElement("div");
   const reactRoot = createRoot(container);
-  reactRoot.render(createElement(DonorProvider, null, createElement(Capture, { onContext })));
+  // DonorsPage reads and writes its filters through the URL (#138), so the
+  // page needs a Router context even in this fake DOM.
+  reactRoot.render(createElement(MemoryRouter, null, createElement(DonorProvider, null, createElement(Capture, { onContext }))));
   await flushTasks();
   await flushTasks();
   return { container, reactRoot };
