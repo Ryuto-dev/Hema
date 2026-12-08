@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import {
   BLOOD_GROUPS,
@@ -57,6 +58,7 @@ export default function CompatibilityModal({ onClose, returnFocusRef }) {
   const [selected, setSelected] = useState("O-");
   const modalRef = useRef(null);
   const closeRef = useRef(null);
+  const navigate = useNavigate();
   const onCloseRef = useRef(onClose);
 
   useEffect(() => {
@@ -178,6 +180,19 @@ export default function CompatibilityModal({ onClose, returnFocusRef }) {
             This shows <strong>red blood cell</strong> compatibility only. Plasma and platelet rules differ.
             Always confirm with a doctor or blood bank.
           </div>
+        </div>
+
+        <div className="modal-footer compat-footer">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              onClose();
+              navigate(`/donors?group=${encodeURIComponent(selected)}&compatible=1`);
+            }}
+          >
+            Find {selected} Donors
+          </button>
         </div>
       </div>
     </div>
