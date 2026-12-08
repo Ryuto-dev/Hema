@@ -1,10 +1,11 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Link } from "react-router-dom";
 import { ChevronDown, Droplets, Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
 import CompatibilityModal from "../components/CompatibilityModal";
 import EmergencyBanner from "../components/EmergencyBanner";
+import { buildFaqSchema } from "../utils/faqSchema";
 import EligibilityCheck from "../components/EligibilityCheck";
 
 const steps = [
@@ -73,6 +74,20 @@ export default function HowItWorksPage() {
   const compatTriggerRef = useRef(null);
 
   useDocumentTitle("How It Works | HEMA - Blood Donor Finder", "Learn how HEMA connects patients with compatible blood donors, from searching to sending a request.");
+
+  // FAQPage structured data for rich search snippets. The tag is mounted
+  // here and removed on unmount, so it never duplicates across navigations.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.setAttribute("data-schema", "hema-faq");
+    script.textContent = JSON.stringify(buildFaqSchema(faqs));
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, []);
   return (
     <div className="page-wrapper">
       <div className="container" style={{ marginTop: 16 }}>
