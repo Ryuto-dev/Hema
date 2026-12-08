@@ -23,7 +23,7 @@ const SORT_COMPARATORS = {
 };
 
 export default function DonorsPage() {
-  const { donors, loading, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
+  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
@@ -324,6 +324,17 @@ export default function DonorsPage() {
           <div className="donor-grid">
             {loading ? (
               Array.from({ length: 9 }).map((_, i) => <SkeletonCard key={i} />)
+            ) : error && donors.length === 0 ? (
+              <div className="empty-state" role="alert">
+                <span className="empty-icon">⚠️</span>
+                <h3>Couldn't load donors</h3>
+                <p>Check your connection — the donor list failed to load.</p>
+                <div className="empty-state-actions">
+                  <button type="button" className="btn btn-primary" onClick={retryFetch}>
+                    Retry Connection
+                  </button>
+                </div>
+              </div>
             ) : filtered.length === 0 ? (
               <div className="empty-state">
                 <span className="empty-icon">🔍</span>

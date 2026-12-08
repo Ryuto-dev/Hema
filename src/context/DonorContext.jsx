@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { addToast } from "../utils/toast";
 import { DonorContext } from "./context";
 
@@ -17,6 +17,7 @@ function readSavedIds() {
 export function DonorProvider({ children }) {
   const [donors, setDonors] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [savedIds, setSavedIds] = useState(readSavedIds);
 
   useEffect(() => {
@@ -27,10 +28,23 @@ export function DonorProvider({ children }) {
     }
   }, [savedIds]);
 
-  useEffect(() => {
+  const controllerRef = useRef(null);
+
+  // One shared loader for the initial fetch and every retry: it checks
+  // r.ok so an HTTP error is caught as a fetch error instead of surfacing
+  // as a broken JSON parse, aborts the in-flight attempt before starting a
+  // new one, and unmount aborts whatever is still running (#143).
+  const loadDonors = useCallback(() => {
+    controllerRef.current?.abort();
     const controller = new AbortController();
+    controllerRef.current = controller;
+    setLoading(true);
+    setError(null);
     fetch("https://jsonplaceholder.typicode.com/users", { signal: controller.signal })
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`Failed to fetch donors (HTTP ${r.status})`);
+        return r.json();
+      })
       .then((data) => {
         const mapped = data.map((u) => ({
           id: u.id,
@@ -53,13 +67,23 @@ export function DonorProvider({ children }) {
         }, 700);
       })
       .catch((e) => {
-        if (e.name !== "AbortError") {
-          setLoading(false);
-          addToast({ type: "error", title: "Failed to load donors", message: "Please refresh the page.", duration: 6000 });
-        }
+        if (e.name === "AbortError") return;
+        setError(e);
+        setLoading(false);
+        addToast({ type: "error", title: "Failed to load donors", message: "Check your connection and try again.", duration: 6000 });
       });
-    return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    loadDonors();
+    return () => controllerRef.current?.abort();
+  }, [loadDonors]);
+
+  const retryFetch = useCallback(() => {
+    // A double-click while a request is in flight re-enters the same guarded
+    // path: the previous attempt is aborted before the new one starts.
+    loadDonors();
+  }, [loadDonors]);
 
   const requestDonor = useCallback((id) => {
     const donor = donors.find((d) => d.id === id);

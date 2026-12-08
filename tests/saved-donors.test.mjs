@@ -200,7 +200,9 @@ Object.defineProperty(globalThis, "navigator", { value: { userAgent: "node" }, c
 globalThis.matchMedia = () => ({ matches: true });
 globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 0);
 globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
-globalThis.fetch = async () => ({ json: async () => users });
+// The response carries ok/status: DonorContext now refuses a non-ok fetch
+// instead of parsing its body (#143).
+globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => users });
 globalThis.sessionStorage = makeStorage();
 
 const flushTasks = () => new Promise((resolve) => setTimeout(resolve, 50));
