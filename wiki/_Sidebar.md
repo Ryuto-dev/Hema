@@ -1,18 +1,26 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/TheVicky1/Hema/main/public/hema-logo.png" alt="HEMA Logo" width="44" height="44" />
+  <br />
+  <strong>HEMA Documentation Wiki</strong>
+</div>
+
+---
+
 ### 🏠 START HERE
 
 - [[Home]]
 - [[Product Overview|01-Product-Overview]]
 - [[Features|02-Features]]
 - [[System Architecture|03-Architecture]]
-- [[Design System|09-Design-System]]
+- [[Codebase Tour|04-Codebase-Tour]]
 
 ### 🩸 UNDER THE HOOD
 
-- [[Codebase Tour|04-Codebase-Tour]]
 - [[Domain Model|05-Domain-Model]]
 - [[State Management|06-State-Management]]
 - [[Security & Privacy|07-Security-and-Privacy]]
 - [[Geolocation & Search|08-Geolocation-and-Search]]
+- [[Design System|09-Design-System]]
 - [[Atmospheric Wave Engine|10-Atmospheric-Wave-Engine]]
 
 ### 🛠️ DEVELOPERS

@@ -1,97 +1,101 @@
-# HEMA - Community Blood Donor Network Wiki
-
-> **Connecting Lifesavers with Those in Critical Need.** An open-source, humanitarian blood donor platform concept built with React 19, Vite 7, React Router v7, and Lucide React.
+<div align="center">
+  <a href="https://hema-blood.vercel.app/">
+    <img src="https://raw.githubusercontent.com/TheVicky1/Hema/main/public/hema-logo.png" alt="HEMA - Open Source Community Blood Donor Finder Logo" width="96" height="96" />
+  </a>
+  <h1>HEMA - Community Blood Donor Finder Wiki</h1>
+  <p>
+    <strong>Connecting Lifesavers with Those in Critical Need.</strong><br />
+    Production documentation for the open-source emergency blood donor discovery web application built with <strong>React 19</strong>, <strong>Vite 7</strong>, and <strong>React Router v7</strong>.
+  </p>
+  <p>
+    <a href="https://hema-blood.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-hema--blood.vercel.app-E11D48?style=for-the-badge" alt="Live Demo" /></a>
+    <a href="https://github.com/TheVicky1/Hema"><img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" /></a>
+    <a href="https://github.com/TheVicky1/Hema"><img src="https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 7" /></a>
+    <a href="https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/badge/Good_First_Issues-Open-10B981?style=for-the-badge" alt="Good First Issues" /></a>
+  </p>
+</div>
 
 ---
 
 ## ⚡ What is HEMA?
 
-HEMA is a proof-of-concept blood donor platform interface designed to explore how modern web interfaces can streamline donor discovery workflows. In this demonstration application, the donor directory presents simulated mock profiles, randomized availability statuses, client-side blood group and city filters, and simulated request dispatch without paywalls or account barriers.
+**HEMA** is a fast, accessible, open-source **blood donor finder** web application built to eliminate friction during urgent blood matching. It combines zero-account blood group and city filtering, ABO/Rh compatibility matching, keyboard-first navigation, persistent shortlists, and WCAG 2.1 AA accessibility in a lightweight, zero-database **React 19 + Vite 7** architecture.
 
 ```mermaid
 graph TD
-    A[Demonstration Donor Search] --> B[Client-Side Filter by Blood Type & City]
-    B --> C{Simulated Availability Check}
-    C -->|Simulated Donor Available| D[Simulated In-Memory Request Dispatch]
-    C -->|Simulated Donor Unavailable| E[Alternative Filter Selection]
-    D --> F[Local Confirmation Toast & Status Update]
+    A[Emergency Blood Seeker] --> B[Filter by Blood Group, Compatibility & City]
+    B --> C[URL-Synced Search & Saved Shortlist]
+    C --> D{Donor Available?}
+    D -->|Yes| E[Inspect Modal / Send Request]
+    D -->|No| F[Enable Include Compatible Match]
+    E --> G[Instant Toast Confirmation & Status Update]
 ```
 
 ---
 
-## 🎯 The Humanitarian Problem
+## 🎯 Why HEMA Exists
 
-Emergency blood donation worldwide frequently encounters coordination friction:
-- **Fragmented Directories**: Contact information scattered across messaging groups and outdated spreadsheets.
-- **Stale Availability**: Potential lifesavers contacted who recently donated or are medically unavailable.
-- **Barrier to Entry**: Excessive mandatory account registrations delaying urgent transfusion coordination.
-- **Lack of Transparency**: Opacity regarding blood type compatibility and emergency response timing.
-
-## 🩸 Platform Philosophy & Architectural Goals
-
-HEMA demonstrates **Zero-Friction Lifesaving Coordination**:
-1. **Barrier-Free Discovery**: Donor discovery requires zero user account creation.
-2. **Availability Indicators**: Demonstrates visual status badges distinguishing ready donors from resting donors.
-3. **Data Display Minimization**: Contact credentials are kept private and omitted from client-side cards and inspection modals.
-4. **Accessible Minimalist UI**: High-contrast, WCAG AA compliant crimson design with fluid wave backdrops.
-5. **Open Source & Beginner Friendly**: Welcoming community with micro-issues (5-30 min) and fast reviews.
+- **Zero-Barrier Discovery:** Search compatible blood donors immediately without mandatory login walls.
+- **ABO / Rh Compatibility Engine:** Expand searches automatically to medically compatible donor blood groups (`O-`, `O+`, `A-`, `A+`, `B-`, `B+`, `AB-`, `AB+`).
+- **Privacy-First Design:** Client-side cards and modals omit personal phone numbers and email addresses from public display.
+- **Accessibility & Speed:** Route-based `React.lazy` code splitting, `ErrorBoundary` resilience, keyboard focus traps, `Ctrl+K` / `/` search shortcuts, and OLED Dark mode (`#0C0C0C`).
+- **Contributor-Friendly Open Source:** Well-structured modular components, Node 20 built-in unit tests (`npm run test:unit`), automated CI quality gates, and curated `good first issue` tasks.
 
 ---
 
-## ✨ Implemented Modules & Capabilities
+## ✨ Production Modules & Capabilities
 
-| Module | Core Capability | Architectural Highlight |
+| Module | Core Capability | Technical Highlight |
 | :--- | :--- | :--- |
-| 🧭 **Command Navigation** | 72px vertically centered header & active underline indicator | Fluid CSS transitions & mobile drawer |
-| 🌊 **Atmospheric Wave Canvas** | Floating ambient crimson orbs & boundary curves | Keyframe animations & fixed dot-grid |
-| 🩸 **Donor Directory** | Simulated mock directory with blood group pills & city search | Client-side reactive filter pipeline |
-| 👤 **Interactive Donor Cards** | Initials avatar badges & simulated availability tags | Responsive grid & hover elevation |
-| 🪟 **Accessible Donor Modal** | Profile inspection with donation history & availability badge | Keyboard Escape trap & backdrop dismiss |
-| 📊 **Network Statistics Bar** | Real-time counts of total donors, active lifesavers & types | Derived reactive state computation |
-| ⚡ **Instant Request Pipeline** | One-click donor request updating in-memory state & confirmation toast | Optimistic UI update & toast feedback |
-| 📝 **Donor Registration** | Self-contained donor registration form with validation | Instant field validation & benefits column |
-| 🗺️ **Process Walkthrough** | 5-step interactive donation timeline & FAQ accordion | Expandable smooth disclosure panels |
-| 🔔 **Toast Notification Bus** | Global auto-dismissing notifications (success/info/error) | Lightweight decoupled event bus |
-| 🌓 **Dual Theme Engine** | Pure white light mode & deep OLED dark mode (#0C0C0C) | CSS Custom Property tokens system |
-| 💀 **Shimmer Skeletons** | Layout-stable animated loading placeholders | Zero Cumulative Layout Shift (CLS) |
+| 🧭 **Command Navigation** | 72px header, active underline, clickable live donor pill, theme toggle | Responsive mobile drawer with `Escape` & scroll lock |
+| 🩸 **Donor Directory** | Blood group pills with live counts, city search, `Available` / `Requested` / `Saved` filters | URL query sync (`?group=&city=&avail=`), debounced search, `Ctrl+K` / `/` shortcut |
+| 🔖 **Saved Shortlist** | Bookmark urgent donors across browser reloads | `localStorage`-persisted `savedIds` with restricted-storage safety |
+| 🪟 **Accessible Modals** | `DonorModal` & `CompatibilityModal` with `Find Compatible Donors` CTA | Full `Tab` / `Shift+Tab` focus trap & trigger focus restoration |
+| 📝 **Donor Registration** | Self-service onboarding form with eligibility check | `aria-invalid`, `aria-describedby`, and auto-focus on first invalid input |
+| ✅ **Eligibility Quick-Check** | 4-step interactive readiness checklist on How It Works | `fieldset` / `legend` semantics with `aria-live="polite"` feedback |
+| 🛡️ **Resilience & Safety** | App-wide `ErrorBoundary`, chunk-failure boundary, and `EmergencyBanner` | Branded recovery UI + emergency helpline guidance (`108` / `112` / `911`) |
+| 🔔 **Interactive Toasts** | Auto-dismissing notifications with synced progress bar | Hover-to-pause timer with `prefers-reduced-motion` support |
+| 🔍 **Technical SEO** | Per-route `<title>` & meta descriptions, `robots.txt`, `sitemap.xml`, `noindex` 404 | Schema.org `WebApplication` JSON-LD + Open Graph / Twitter Cards |
+| ⚡ **Code Splitting & QA** | `React.lazy` route chunks + 46 Node built-in unit tests | GitHub Actions CI (`secret-scan`, `check-links`, `test:unit`, `lint`, `build`) |
 
 ---
 
-## 🏗️ Production Technology Stack
+## 📚 Complete Wiki Chapters
 
-| Technology | Role & Purpose | Documentation |
-| :--- | :--- | :--- |
-| **React 19** | Core declarative UI component model and reactive rendering | [`react.dev`](https://react.dev) |
-| **Vite 7** | Sub-50ms HMR bundler and zero-configuration production compiler | [`vite.dev`](https://vite.dev) |
-| **React Router v7** | Client-side declarative routing and path resolution | [`reactrouter.com`](https://reactrouter.com) |
-| **Lucide React** | Cohesive, featherweight SVG icon system | [`lucide.dev`](https://lucide.dev) |
+### 🌱 Start Here
+- [01. Product Overview & Humanitarian Vision](01-Product-Overview)
+- [02. Platform Features & Capabilities](02-Features)
+- [03. System Architecture & Data Flow](03-Architecture)
+- [04. Codebase Tour & Directory Map](04-Codebase-Tour)
 
----
+### 🩸 Domain, State & Security
+- [05. Domain Model & Blood Compatibility Matrix](05-Domain-Model)
+- [06. State Management & Context Architecture](06-State-Management)
+- [07. Security, Privacy & Data Hygiene](07-Security-and-Privacy)
+- [08. Search, Filtering & Geolocation Concepts](08-Geolocation-and-Search)
 
-## 🧭 Navigation & Chapters
+### 🎨 Design System & UX
+- [09. Design System, Light & OLED Dark Tokens](09-Design-System)
+- [10. Atmospheric Wave Engine](10-Atmospheric-Wave-Engine)
+- [23. User Flows, Accessibility & UX](23-User-Flows-and-UX)
 
-Explore the full documentation chapters in this wiki:
-- [01. Product Overview & Vision](01-Product-Overview)
-- [02. Platform Features](02-Features)
-- [03. Architecture & Data Flow](03-Architecture)
-- [04. Component Catalog](04-Component-Catalog)
-- [05. Domain Model & Blood Matrix](05-Domain-Model)
-- [06. State Management](06-State-Management)
-- [07. Security & Privacy](07-Security-and-Privacy)
-- [08. Geolocation & Search](08-Geolocation-and-Search)
-- [09. Design System & Tokens](09-Design-System)
-- [10. Accessibility & WCAG](10-Accessibility)
+### 🛠️ Engineering, Testing & Operations
 - [11. Local Development Guide](11-Development)
-- [12. Testing & QA Matrix](12-Testing-and-QA)
-- [13. CI/CD Workflows](13-CI-CD)
-- [14. Production Deployment](14-Deployment)
-- [15. Open Source Contributing](15-Contributing)
-- [16. Good First Issues](16-Good-First-Issues)
-- [17. Code of Conduct](17-Code-of-Conduct)
-- [18. Project Roadmap](18-Roadmap)
-- [19. Performance Optimization](19-Performance)
+- [12. Testing & Quality Assurance Matrix](12-Testing-and-QA)
+- [13. CI/CD Pipelines & GitHub Actions](13-CI-CD)
+- [14. Production Deployment (Vercel SPA)](14-Deployment)
+- [22. Performance & Core Web Vitals](22-Performance-Optimization)
 - [20. Troubleshooting Guide](20-Troubleshooting)
-- [21. Frequently Asked Questions](21-FAQ)
-- [22. Internationalization](22-Internationalization)
-- [23. User Flows & UX Journey](23-User-Flows-and-UX)
+
+### 🤝 Community, Governance & Roadmap
+- [15. Open Source Contributing Guide](15-Contributing)
+- [16. Contributor Journey & Good First Issues](16-Contributor-Journey)
+- [17. GitHub Community & Recognition](17-GitHub-Community)
+- [18. Project Roadmap](18-Roadmap)
+- [19. Releases & Changelog](19-Releases)
+- [21. Frequently Asked Questions (FAQ)](21-FAQ)
 - [24. Maintainer Runbook](24-Maintainer-Runbook)
+
+---
+
+**Keywords:** open source blood donor finder, React 19 blood bank web app, Vite 7 healthcare frontend, React Router v7 SPA, WCAG 2.1 accessibility, ABO blood compatibility tool, Node.js built-in test runner, hacktoberfest, good first issue, beginner friendly open source.

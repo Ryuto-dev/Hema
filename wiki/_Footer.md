@@ -1,6 +1,6 @@
-| 🏛️ **Project Hub** | 🛠️ **Developer Docs** | 💬 **Community & Support** |
+| 🩸 **HEMA Project Hub** | 🛠️ **Engineering Docs** | 🤝 **Community & Contributing** |
 | :--- | :--- | :--- |
-| [GitHub Repository](https://github.com/TheVicky1/Hema) | [System Architecture](03-Architecture) | [GitHub Discussions](https://github.com/TheVicky1/Hema/discussions) |
-| [Contributing Guide](15-Contributing) | [Design System](09-Design-System) | [Open Issues](https://github.com/TheVicky1/Hema/issues) |
-| [Production Deployment](14-Deployment) | [State Management](06-State-Management) | [Pull Requests](https://github.com/TheVicky1/Hema/pulls) |
-| [Project Roadmap](18-Roadmap) | [Testing & QA Matrix](12-Testing-and-QA) | [Maintainer Runbook](24-Maintainer-Runbook) |
+| [Live Web App](https://hema-blood.vercel.app/) | [System Architecture](03-Architecture) | [Good First Issues](https://github.com/TheVicky1/Hema/labels/good%20first%20issue) |
+| [GitHub Repository](https://github.com/TheVicky1/Hema) | [Testing & QA Matrix](12-Testing-and-QA) | [Contributing Guide](15-Contributing) |
+| [Production Deployment](14-Deployment) | [CI/CD Pipelines](13-CI-CD) | [Open Issues](https://github.com/TheVicky1/Hema/issues) |
+| [Project Roadmap](18-Roadmap) | [Performance & CWV](22-Performance-Optimization) | [Maintainer Runbook](24-Maintainer-Runbook) |

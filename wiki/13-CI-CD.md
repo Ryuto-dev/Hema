@@ -1,14 +1,20 @@
-# CI/CD Workflows & Branch Protection
+<p align="right"><a href="Home"><img src="https://raw.githubusercontent.com/TheVicky1/Hema/main/public/hema-logo.png" alt="HEMA Logo" width="28" height="28" align="left" /></a> <a href="Home">Wiki Home</a> &gt; <strong>13. CI/CD Pipelines</strong></p>
 
-HEMA uses GitHub Actions automated pipelines aligned with branch protection rulesets.
+# CI/CD Pipelines & GitHub Actions
+
+Every pull request targeting `main` runs automated **GitHub Actions** quality gates on `ubuntu-latest` (`Node.js 20.x`) before merge.
 
 ---
 
-## 🔒 Branch Ruleset Alignment
+## ⚙️ Active Workflows (`.github/workflows/`)
 
-The `main` branch is protected by the **Protect Main** ruleset requiring:
-1. **Quality Gates & Verification (20.x)**: Validates secrets, markdown links, ESLint, and Vite build.
-2. **Dependency Health & Vulnerability Scan (20.x)**: Validates lockfile synchronization and audits dependency health. Vulnerability advisories from `npm audit` are reported as workflow warnings rather than hard failures, so a passing check verifies lockfile sync and dependency structure rather than the complete absence of high- or critical-severity advisories.
-3. **Pull Request Required**: 1 approving review required before merging.
-4. **Squash Merge**: Enforces linear history and clean commit trees.
-5. **No Force Pushing**: Force pushes are strictly blocked.
+| Workflow | Trigger | Purpose |
+| :--- | :--- | :--- |
+| **`ci.yml`** | `push` / `pull_request` on `main` | Runs `secret-scan.mjs`, `check-links.mjs`, `npm run test:unit`, `npm run lint`, and `npm run build` |
+| **`dependency-audit.yml`** | PRs / schedule | Audits `package.json` and `package-lock.json` health & vulnerabilities |
+| **`sync-contributors.yml`** | `push` to `main` / manual | Updates the Contributors Hall of Fame in `README.md` and `CONTRIBUTORS.md` |
+| **`welcome-contributor.yml`** | First-time PR opened | Welcomes first-time open-source contributors automatically |
+
+---
+
+**Keywords:** GitHub Actions CI/CD, automated quality gates, Node 20 CI, ESLint, Vite build verification, open source automation.

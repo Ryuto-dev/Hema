@@ -1,52 +1,40 @@
+<p align="right"><a href="Home"><img src="https://raw.githubusercontent.com/TheVicky1/Hema/main/public/hema-logo.png" alt="HEMA Logo" width="28" height="28" align="left" /></a> <a href="Home">Wiki Home</a> &gt; <strong>03. System Architecture</strong></p>
+
 # System Architecture & Data Flow
 
-HEMA is engineered as a client-side Single Page Application (SPA) prioritizing immediate interactivity, zero render lag, and zero layout shift.
+**HEMA** follows a clean, zero-backend **React 19 + Vite 7** Single-Page Application (SPA) architecture with route-based code splitting, centralized Context state, and an isolated Toast event bus.
 
 ---
 
-## 🏛️ Layered System Diagram
+## 🏛️ High-Level Component Architecture
 
+```mermaid
+flowchart TB
+    Main["main.jsx"] --> App["App.jsx (Theme State + ErrorBoundary)"]
+    App --> Router["BrowserRouter + DonorProvider"]
+    Router --> Shell["AppShell"]
+    Shell --> Nav["Navbar (Theme Toggle + Clickable Live Count)"]
+    Shell --> Boundary["RouteErrorBoundary + Suspense"]
+    Boundary --> Routes["Lazy Route Pages (Home, Donors, BecomeDonor, HowItWorks, About, 404)"]
+    Shell --> Footer["Footer"]
+    Shell --> Toast["ToastContainer (Global Event Bus)"]
+    Routes --> Ctx["useDonors() -> DonorContext"]
+    Routes --> Utils["src/utils/ (compatibility, donorCounts, topCities, searchShortcut, toast)"]
 ```
-+-------------------------------------------------------------+
-|                Client Layer (React 19 / UI)                 |
-|  - 72px Centered Navbar     - Atmospheric Wave Canvas       |
-|  - Active Underline Nav     - Responsive Mobile Drawer      |
-+-------------------------------------------------------------+
-                               |
-                    React Router DOM (v7)
-                               |
-+-------------------------------------------------------------+
-|               Page Modules (src/pages/)                     |
-|  - HomePage                 - DonorsPage (Filter Directory) |
-|  - BecomeDonorPage          - HowItWorksPage (FAQ Accordion)|
-|  - AboutPage (Story/Values) - NotFoundPage (404 Fallback)   |
-+-------------------------------------------------------------+
-                               |
-                    Context & State Layer
-                               |
-+-------------------------------------------------------------+
-|              State Management (src/context/)                |
-|  - DonorProvider Context    - Optimistic Request Actions    |
-|  - Filter & Search State    - In-Memory Request State       |
-+-------------------------------------------------------------+
-                               |
-                    Mock Data & API Services
-                               |
-+-------------------------------------------------------------+
-|               Data Layer (JSONPlaceholder / Mock)           |
-|  - Augmented Donor Profiles - Exact Blood-Group Matching    |
-|  - City Geolocation Mapping - Availability Status Generator |
-+-------------------------------------------------------------+
-```
-
-> [!NOTE]
-> Advanced blood group compatibility cross-matching (e.g. matching O- universal donors with other recipient blood groups) is planned as a future capability. The current `DonorsPage` filters by exact blood-group equality or shows all groups when 'All' is selected.
 
 ---
 
-## 🔄 State Propagation Workflow
+## 🔄 Key Architectural Patterns
 
-1. **Mount**: `DonorProvider` initializes and fetches mock donor users.
-2. **Augmentation**: Raw user records are mapped into `Donor` entities with randomized blood groups, availability flags, and donation counts.
-3. **Distribution**: `useDonors` exposes reactive state (`donors`, `loading`, `requestDonor`) to route pages.
-4. **Action**: User clicks 'Request Donor' -> state updates optimistically in memory (setting `requested: true` on the targeted donor entity) and displays a confirmation toast. The `requested` state is held in memory for the active session and resets to false upon full page reload.
+1. **Route-Based Code Splitting (`src/App.jsx`):**
+   - All 6 route pages are loaded via `React.lazy(() => import(...))` inside `<Suspense fallback={<RouteFallback />}>` and guarded by `RouteErrorBoundary` for network/chunk-load failures.
+2. **Global State (`src/context/DonorContext.jsx`):**
+   - Fetches and augments donor records on mount, exposes `donors`, `loading`, `requestDonor`, `cancelRequest`, `addDonor`, `savedIds` (`localStorage`), and `toggleSaveDonor`.
+3. **Decoupled Event Bus (`src/utils/toast.js`):**
+   - Allows any page, hook, or context action to trigger notifications (`addToast(...)`) without prop drilling or wrapping everything in a Toast context.
+4. **Token-Driven Styling (`src/index.css` & `src/App.css`):**
+   - CSS Custom Properties switch seamlessly between Light Mode and OLED Dark Mode (`#0C0C0C`) via `data-theme` on `<html>`, with global `:focus-visible` outlines and themed scrollbars.
+
+---
+
+**Keywords:** React 19 architecture, Vite 7 code splitting, React.lazy Suspense, Context API, Event Bus pattern, CSS Design Tokens, SPA routing.
