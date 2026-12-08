@@ -12,11 +12,19 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const harness = `
-import { createElement } from "react";
+import { createElement, useContext } from "react";
 import { createRoot } from "react-dom/client";
 import { DonorProvider } from "./src/context/DonorContext.jsx";
+import { DonorContext } from "./src/context/context.js";
 import DonorsPage from "./src/pages/DonorsPage.jsx";
-export { createElement, createRoot, DonorProvider, DonorsPage };
+
+function Capture({ onContext }) {
+  const context = useContext(DonorContext);
+  onContext?.(context);
+  return createElement(DonorsPage);
+}
+
+export { createElement, createRoot, DonorProvider, Capture };
 `;
 
 const { outputFiles } = await build({
@@ -27,7 +35,7 @@ const { outputFiles } = await build({
   define: { "process.env.NODE_ENV": '"production"' },
   logLevel: "silent",
 });
-const { createElement, createRoot, DonorProvider, DonorsPage } = await import(
+const { createElement, createRoot, DonorProvider, Capture } = await import(
   "data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64")
 );
 
@@ -198,11 +206,12 @@ globalThis.sessionStorage = makeStorage();
 const flushTasks = () => new Promise((resolve) => setTimeout(resolve, 50));
 
 // Mounts a fresh app against the given localStorage; returns the container.
-async function mount(storage) {
+async function mount(storage, { fetchImpl = async () => ({ json: async () => users }), onContext } = {}) {
   globalThis.localStorage = storage;
+  globalThis.fetch = fetchImpl;
   const container = fakeDocument.createElement("div");
   const reactRoot = createRoot(container);
-  reactRoot.render(createElement(DonorProvider, null, createElement(DonorsPage)));
+  reactRoot.render(createElement(DonorProvider, null, createElement(Capture, { onContext })));
   await flushTasks();
   await flushTasks();
   return { container, reactRoot };
@@ -277,5 +286,48 @@ test("restricted storage (access throws) does not break rendering or toggling", 
   click(bookmarkFor(container, "Leanne Graham"));
   await flushTasks();
   assert.equal(bookmarkFor(container, "Leanne Graham").attrs["aria-pressed"], "true", "in-memory toggle should still work");
+  reactRoot.unmount();
+});
+
+test("blood type pills hide counts while loading and render updated available donor counts", async () => {
+  let resolveFetch;
+  let context;
+  const fetchImpl = () => new Promise((resolve) => { resolveFetch = resolve; });
+  const { container, reactRoot } = await mount(makeStorage(), {
+    fetchImpl,
+    onContext: (value) => { context = value; },
+  });
+  const pill = (label) => findButton(container, (button) =>
+    classOf(button).split(/\s+/).includes("pill") && textOf(button).startsWith(label),
+  );
+  const countBadges = () => byClass(container, "pill-count");
+
+  assert.equal(pill("All").attrs["aria-label"], "All blood types");
+  assert.equal(pill("A+").attrs["aria-label"], "A positive");
+  assert.equal(countBadges().length, 0, "counts stay hidden until donors load");
+
+  const originalRandom = Math.random;
+  let randomCall = 0;
+  const randomValues = [0, 0.9, 0, 0, 0.75, 0.9, 0, 0, 0, 0.1, 0, 0];
+  Math.random = () => randomValues[randomCall++ % randomValues.length];
+  resolveFetch({ json: async () => users });
+  await flushTasks();
+  Math.random = originalRandom;
+
+  assert.equal(textOf(pill("All")), "All2");
+  assert.equal(pill("All").attrs["aria-label"], "All blood types, 2 donors available");
+  assert.equal(textOf(pill("A+")), "A+1");
+  assert.equal(pill("A+").attrs["aria-label"], "A positive, 1 donor available");
+  assert.equal(textOf(pill("O+")), "O+1");
+  assert.equal(pill("O+").attrs["aria-label"], "O positive, 1 donor available");
+
+  context.addDonor({
+    name: "Cleo Singh", email: "cleo@example.com", city: "Delhi", phone: "3", bloodGroup: "A+", availability: "available",
+  });
+  await flushTasks();
+  assert.equal(textOf(pill("All")), "All3");
+  assert.equal(pill("All").attrs["aria-label"], "All blood types, 3 donors available");
+  assert.equal(textOf(pill("A+")), "A+2");
+  assert.equal(pill("A+").attrs["aria-label"], "A positive, 2 donors available");
   reactRoot.unmount();
 });

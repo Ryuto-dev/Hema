@@ -10,6 +10,7 @@ import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
 import { isCompatibleDonor } from "../utils/compatibility";
 import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
+import { countAvailableByGroup } from "../utils/donorCounts";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -70,6 +71,9 @@ export default function DonorsPage() {
     .filter((d) => !showRequestedOnly || d.requested)
     .filter((d) => !showSavedOnly || savedIds.includes(d.id))
     .sort(SORT_COMPARATORS[sortBy]);
+
+  // Live count of available donors per blood group, shown on each type pill.
+  const availableByGroup = useMemo(() => countAvailableByGroup(donors, BLOOD_GROUPS), [donors]);
 
   const requestedCount = donors.filter((d) => d.requested).length;
   const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
@@ -222,19 +226,25 @@ export default function DonorsPage() {
           {/* Blood type pills */}
           <div className="blood-pills" role="group" aria-label="Filter by blood type">
             <span className="pills-label">Type:</span>
-            {BLOOD_GROUPS.map((bg) => (
-              <button
-                key={bg}
-                className={`pill ${selectedGroup === bg ? "active" : ""}`}
-                onClick={() => {
-                  setSelectedGroup(bg);
-                  if (bg === "All") setIncludeCompatible(false);
-                }}
-                aria-pressed={selectedGroup === bg}
-              >
-                {bg}
-              </button>
-            ))}
+            {BLOOD_GROUPS.map((bg) => {
+              const count = availableByGroup[bg];
+              const spoken = bg === "All" ? "All blood types" : bg.replace("+", " positive").replace("-", " negative");
+              return (
+                <button
+                  key={bg}
+                  className={`pill ${selectedGroup === bg ? "active" : ""}`}
+                  onClick={() => {
+                    setSelectedGroup(bg);
+                    if (bg === "All") setIncludeCompatible(false);
+                  }}
+                  aria-pressed={selectedGroup === bg}
+                  aria-label={loading ? spoken : `${spoken}, ${count} ${count === 1 ? "donor" : "donors"} available`}
+                >
+                  {bg}
+                  {!loading && <span className="pill-count" aria-hidden="true">{count}</span>}
+                </button>
+              );
+            })}
           </div>
 
           {/* Results info */}
