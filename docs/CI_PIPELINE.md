@@ -14,8 +14,8 @@ seconds before you push.
 | Workflow file | Name | Runs on | What it does |
 | ------------- | ---- | ------- | ------------ |
 | `ci.yml` | Continuous Integration | push to `main`, PRs targeting `main` | The quality gates every PR must pass. |
-| `dependency-audit.yml` | Dependency Security Audit | weekly schedule (Mondays 09:00 UTC) and PRs touching `package*.json` | Lockfile sync and vulnerability gates. |
-| `sync-contributors.yml` | Sync Contributors | merged PRs | Refreshes the contributors list in `README.md` / `CONTRIBUTORS.md` and commits it. |
+| `dependency-audit.yml` | Dependency Security Audit | push to `main`, PRs targeting `main`, and a weekly schedule (Mondays 09:00 UTC) | Lockfile sync and vulnerability gates. |
+| `sync-contributors.yml` | Sync Contributors | push to `main` and merged PRs (manual dispatch too) | Refreshes the contributors list in `README.md` / `CONTRIBUTORS.md` and commits it. |
 | `welcome-contributor.yml` | Welcome First-Time Contributor | PRs from first-time contributors | Posts a welcome message with getting-started links. |
 
 Concurrent runs are deduplicated: `ci.yml` sets `concurrency` with
@@ -49,8 +49,10 @@ that depend on them.
 
 - `node scratch/check-dependency-health.mjs` — checks dependency health and
   that `package.json` and `package-lock.json` agree.
-- `npm audit --audit-level=high` — a **strict gate on high and critical**
-  vulnerabilities (warnings below that level do not fail the run).
+- `npm audit --audit-level=high` — reports high and critical vulnerabilities.
+  A non-zero audit result is currently downgraded to a workflow warning (the
+  step ends with `|| echo "::warning ..."`) so registry outages never block a
+  merge; read the warning annotation on the run when it appears.
 
 ---
 
