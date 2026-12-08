@@ -3,6 +3,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, ChevronDown, X, Link2 } from "lucide-react";
 import { addToast } from "../utils/toast";
+import { COMPATIBLE_DONORS_FOR } from "../utils/compatibility";
 import { useDonors } from "../context/useDonors";
 import { useDebounce } from "../hooks/useDebounce";
 import { getTopCities } from "../utils/topCities";
@@ -298,6 +299,13 @@ export default function DonorsPage() {
               {showRequestedOnly && <> · <strong>Requested only</strong></>}
               {showSavedOnly && <> · <strong>Saved only</strong></>}
             </p>
+            {selectedGroup !== "All" && includeCompatible && (
+              // Making the matched set transparent: the same compatibility
+              // table the filter itself uses (#228).
+              <p className="compatibility-hint" role="status" aria-live="polite">
+                Showing compatible donors for <strong>{selectedGroup}</strong>: {COMPATIBLE_DONORS_FOR[selectedGroup].join(", ")}
+              </p>
+            )}
             <div className="results-actions" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <button
                 className="btn btn-ghost"

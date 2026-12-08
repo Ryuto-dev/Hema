@@ -1991,3 +1991,12 @@
 [data-theme="dark"] .eligibility-item.yes {
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
+
+/* Compatibility hint under the results bar (#228) */
+.compatibility-hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 6px 0 0;
+}
+
+.compatibility-hint strong { color: var(--color-text-primary); }
