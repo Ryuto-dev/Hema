@@ -60,11 +60,12 @@ function AppShell({ darkMode, setDarkMode }) {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <ScrollToTop />
       <BackToTop />
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} liveCount={liveCount} />
 
-      <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+      <main id="main-content" tabIndex={-1} style={{ flex: 1, display: "flex", flexDirection: "column" }}>
         <RouteErrorBoundary>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
