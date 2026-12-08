@@ -20,6 +20,10 @@ export function playSuccessChime() {
     osc.connect(gain);
     gain.connect(ctx.destination);
 
+    // Browsers cap live AudioContexts per tab: release this one as soon as
+    // the chime ends, or a few requests can exhaust the pool.
+    osc.onended = () => ctx.close().catch(() => { /* already closed */ });
+
     osc.start();
     osc.stop(ctx.currentTime + 0.25);
   } catch {
