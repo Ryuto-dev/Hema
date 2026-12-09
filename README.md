@@ -148,6 +148,25 @@ HEMA features a distinctive visual language designed for clarity, reassurance, a
 
 > For complete guidelines, typography scales, and token values, see the [Design System Specification](docs/DESIGN_SYSTEM.md).
 
+<div align="center">
+  <h2>Feature Implementation Matrix</h2>
+</div>
+
+Where each capability lives in the codebase, for contributors diving in:
+
+| Feature | Primary Component | Capability | Status |
+| :--- | :--- | :--- | :---: |
+| **Dual Theme Engine** | [`src/App.jsx`](src/App.jsx) | Instant Light & OLED Dark theme (`#0C0C0C`) with transition smoothing | ✔ Production |
+| **Atmospheric Waves** | [`src/components/WaveBackground.jsx`](src/components/WaveBackground.jsx) | Hardware-accelerated radial orbs and curved SVG boundary waves | ✔ Production |
+| **Donor Directory** | [`src/pages/DonorsPage.jsx`](src/pages/DonorsPage.jsx) | Reactive blood group, city, and availability filter pipeline | ✔ Production |
+| **Donor State** | [`src/context/DonorContext.jsx`](src/context/DonorContext.jsx) | Fetching, request lifecycle, and saved-donor persistence | ✔ Production |
+| **Profile Modal** | [`src/components/DonorModal.jsx`](src/components/DonorModal.jsx) | Accessible inspection with Escape dismiss and scroll lock | ✔ Production |
+| **Toast Event Bus** | [`src/utils/toast.js`](src/utils/toast.js) | Decoupled auto-dismissing notification queue | ✔ Production |
+| **Live Stats** | [`src/components/StatsBar.jsx`](src/components/StatsBar.jsx) | Count-up metrics for donors, availability, and blood group coverage | ✔ Production |
+| **Registration** | [`src/pages/BecomeDonorPage.jsx`](src/pages/BecomeDonorPage.jsx) | Validated donor registration with eligibility check | ✔ Production |
+| **Zero-CLS Skeletons** | [`src/components/SkeletonCard.jsx`](src/components/SkeletonCard.jsx) | Layout-stable shimmer placeholders during async fetches | ✔ Production |
+| **Command Navigation** | [`src/components/Navbar.jsx`](src/components/Navbar.jsx) | 72px header, theme switch, live pill, and mobile drawer | ✔ Production |
+
 ---
 
 <div align="center">
