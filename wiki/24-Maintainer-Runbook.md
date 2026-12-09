@@ -10,6 +10,24 @@ Checklist and operational procedures for core maintainers reviewing community pu
 3. **Code Quality**: Ensure zero ESLint errors, zero secret-scan warnings, valid relative links, and a clean Vite build.
 4. **Tone**: Always be welcoming, supportive, and constructive with first-time contributors.
 
+### PR Verification Checklist (copy-paste template)
+
+Paste this into a review comment (or the merge checklist) and tick each line:
+
+```markdown
+## PR Verification Checklist
+
+- [ ] `npm run lint` passes with zero errors
+- [ ] `npm run build` compiles with zero errors
+- [ ] `node scratch/secret-scan.mjs` passes with zero leaked secrets
+- [ ] `node scratch/check-links.mjs` passes (all relative links valid)
+- [ ] Single dash rule followed (no em-dashes or en-dashes)
+- [ ] PR description is clear and the linked issue is referenced (`Closes #NN`)
+```
+
+> Tip: the two `scratch/` scripts and the dash rule are the checks a reviewer
+> cannot see from the CI badge alone, so run them locally before approving.
+
 ---
 
 ## 📖 GitHub Wiki Publication Procedure
